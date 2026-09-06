@@ -48,7 +48,7 @@
 | 5 | **Anthropic** | Mythos | Claude Mythos 5.1 | $10.00 | $50.00 | $60.00 |
 | 6 | | Fable | Claude Fable 5.1 | $10.00 | $50.00 | $60.00 |
 | 7 | | Opus | Claude Opus 5 | $5.00 | $25.00 | $30.00 |
-| 8 | | Sonnet | Claude Sonnet 5 | $3.00 | $15.00 | $18.00 |
+| 8 | | Sonnet | Claude Sonnet 5 | $2.00 | $10.00 | $12.00 |
 | 9 | | Haiku | Claude Haiku 4.5 | $1.00 | $5.00 | $6.00 |
 | 10 | **Google** | Pro | Gemini 3.1 Pro Preview | $2.00 | $12.00 | $14.00 |
 | 11 | | Flash | Gemini 3.8 Flash | $0.75 | $3.75 | $4.50 |
@@ -60,7 +60,7 @@
 | 17 | **Z.ai** | GLM | GLM-5.3 | $1.40 | $4.40 | $5.80 |
 | 18 | | GLM-Flash | GLM-5.3-Flash | $0.15 | $0.50 | $0.65 |
 | 19 | **Alibaba** | Max | Qwen3.8-Max | $2.00 | $6.00 | $8.00 |
-| 20 | | Flash | Qwen3.8-Flash | $0.15 | $0.45 | $0.60 |
+| 20 | | Flash | Qwen3.8-Flash | $0.15 | $0.47 | $0.62 |
 | 21 | **DeepSeek** | Pro | DeepSeek-V4-Pro | $0.435 | $0.87 | $1.305 |
 | 22 | | Flash | DeepSeek-V4-Flash | $0.14 | $0.28 | $0.42 |
 
