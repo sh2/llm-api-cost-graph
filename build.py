@@ -1,7 +1,7 @@
 """LLM API コスト比較プロジェクト ビルドスクリプト.
 
 data/slots.json をマスターとして、以下の成果物を一括生成します:
-1. dist/llm_cost.png (比較グラフ: 価格順)
+1. dist/llm_cost_by_price.png (比較グラフ: 価格順)
 2. dist/llm_cost_by_provider.png (比較グラフ: プロバイダー順)
 3. dist/index.html (インタラクティブHTMLダッシュボード)
 4. dist/table.md (Qiita貼り付け用Markdownテーブル)
@@ -46,7 +46,7 @@ def main():
     print("==========================================")
     print("Build completed successfully!")
     print(f"Outputs generated in: {DIST_DIR}/")
-    print("  - dist/llm_cost.png (by price)")
+    print("  - dist/llm_cost_by_price.png (by price)")
     print("  - dist/llm_cost_by_provider.png (by provider)")
     print("  - dist/index.html")
     print("  - dist/table.md")

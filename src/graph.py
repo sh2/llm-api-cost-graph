@@ -1,4 +1,4 @@
-"""LLM API コスト比較グラフ生成スクリプト (data/slots.json -> dist/llm_cost.png)."""
+"""LLM API コスト比較グラフ生成スクリプト (data/slots.json -> dist/llm_cost_by_price.png & dist/llm_cost_by_provider.png)."""
 
 import argparse
 import json
@@ -13,7 +13,8 @@ import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SLOTS_PATH = ROOT_DIR / "data" / "slots.json"
-OUT_PNG = ROOT_DIR / "dist" / "llm_cost.png"
+OUT_PRICE_PNG = ROOT_DIR / "dist" / "llm_cost_by_price.png"
+OUT_PNG = OUT_PRICE_PNG  # 後方互換性
 OUT_PROVIDER_PNG = ROOT_DIR / "dist" / "llm_cost_by_provider.png"
 INPUT_COL = "$ / 1M input tokens"
 OUTPUT_COL = "$ / 1M output tokens"
@@ -235,10 +236,10 @@ def main():
     price_legend = args.legend_loc if args.legend_loc != "auto" else "upper right"
 
     if args.order == "both":
-        # 1. 価格順 (dist/llm_cost.png)
+        # 1. 価格順 (dist/llm_cost_by_price.png)
         df_price, date_str = load_data(slots_path, args.date, sort_by="price")
-        out_price = Path(args.out) if args.out else OUT_PNG
-        fig_price = build_figure(df_price, date_str, xlim=args.xlim, legend_loc=price_legend)
+        out_price = Path(args.out) if args.out else OUT_PRICE_PNG
+        fig_price = build_figure(df_price, date_str, xlim=args.xlim, title_suffix="by Price", legend_loc=price_legend)
         out_price.parent.mkdir(parents=True, exist_ok=True)
         fig_price.savefig(out_price, dpi=300, bbox_inches="tight")
         plt.close(fig_price)
@@ -261,8 +262,8 @@ def main():
         print(f"saved (by provider): {out_prov}")
     else:  # price
         df_price, date_str = load_data(slots_path, args.date, sort_by="price")
-        out_price = Path(args.out) if args.out else OUT_PNG
-        fig_price = build_figure(df_price, date_str, xlim=args.xlim, legend_loc=price_legend)
+        out_price = Path(args.out) if args.out else OUT_PRICE_PNG
+        fig_price = build_figure(df_price, date_str, xlim=args.xlim, title_suffix="by Price", legend_loc=price_legend)
         out_price.parent.mkdir(parents=True, exist_ok=True)
         fig_price.savefig(out_price, dpi=300, bbox_inches="tight")
         plt.close(fig_price)

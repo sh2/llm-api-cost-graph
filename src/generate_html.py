@@ -110,7 +110,7 @@ def generate_html(slots_data: list, date_str: str) -> str:
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <a id="download-link" href="llm_cost.png" download class="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-xl transition shadow-sm">
+          <a id="download-link" href="llm_cost_by_price.png" download class="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-xl transition shadow-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
             グラフ画像を保存
           </a>
@@ -135,7 +135,7 @@ def generate_html(slots_data: list, date_str: str) -> str:
         </div>
       </div>
       <div class="rounded-xl overflow-hidden border border-slate-100 bg-slate-50 flex items-center justify-center p-2">
-        <img id="graph-img" src="llm_cost.png" alt="LLM API Cost Comparison" class="w-full max-w-5xl rounded-lg shadow-sm">
+        <img id="graph-img" src="llm_cost_by_price.png" alt="LLM API Cost Comparison" class="w-full max-w-5xl rounded-lg shadow-sm">
       </div>
     </section>
 
@@ -344,11 +344,11 @@ def generate_html(slots_data: list, date_str: str) -> str:
         btnPrice.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
         if (dlLink) dlLink.href = 'llm_cost_by_provider.png';
       }} else {{
-        img.src = 'llm_cost.png';
+        img.src = 'llm_cost_by_price.png';
         subtitle.textContent = 'Input (薄色) + Output (濃色) の積層バーグラフ（安い順）';
         btnPrice.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
         btnProv.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-        if (dlLink) dlLink.href = 'llm_cost.png';
+        if (dlLink) dlLink.href = 'llm_cost_by_price.png';
       }}
     }}
 
