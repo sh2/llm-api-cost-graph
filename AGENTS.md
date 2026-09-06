@@ -100,29 +100,49 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
 
 ---
 
-## 4. データ更新とファイル管理ルール
+## 4. データ更新とスロット切り替えプロトコル
 
-1. **正本データ（マスター）**: `data/slots.json`
-   * 全 22 スロットの最新モデル、Input/Output 単価、参照URL、備考を管理する単一のマスターデータです。
-2. **過去データのアーカイブ**: `data/archive.json`
-   * スロットのモデルを新世代に置き換える際は、古いモデル情報を `data/archive.json` へ日付付きで退避・記録してください。
-3. **成果物の一括生成（ビルド）**:
-   * `data/slots.json` 更新後は、必ずルート直下で以下を実行してください：
+スロットのモデルを新世代に置き換える、または単価を更新する際は、**以下の 6 ステップを漏れなく順序通りに実行してください**。
+
+### 【スロット更新時の必須実行フロー（6ステップ）】
+
+1. **ステップ 1: パラメータの確認と正規化**
+   * プロバイダー名、スロット名（22スロット中の対象）、新モデル名、Input単価、Output単価（単位: 1M tokens USD）、公式URL、備考を確認。
+2. **ステップ 2: スロット更新 & 旧モデル自動アーカイブの実行**
+   * 補助ツール `src/update_slot.py` を実行します。
+   * これにより、**現行の旧モデル情報が `data/archive.json` に退避日（`archived_date`）付きで自動保存**され、`data/slots.json` が安全に更新されます。
+
+     ```bash
+     .venv/bin/python src/update_slot.py --provider <Provider> --slot <Slot> --model "<Model>" --input <InPrice> --output <OutPrice> [--ref "<URL>"] [--note "<Note>"]
+     ```
+
+3. **ステップ 3: ドキュメントの同期**
+   * `README.md` の「9社 22 スロット一覧」テーブルの該当行を新モデル情報に更新します。
+4. **ステップ 4: 全成果物の一括ビルド**
+   * ルート直下で以下を実行し、全成果物を最新化・同期します：
 
      ```bash
      .venv/bin/python build.py
      ```
 
-   * これにより、以下の成果物が `dist/` に自動生成・同期されます：
-     * `dist/llm_cost.png`: 最新の比較棒グラフ画像（凡例右上、Pro除外）
-     * `dist/index.html`: ブラウザ確認用のインタラクティブHTMLダッシュボード（全カラムソート、フィルタ、検索、グラフ埋め込み）
-     * `dist/table.md`: Qiita 記事投稿用の Markdown 価格表（2枚: ①プロバイダ順、②合計価格昇順）
-4. **価格調査補助ツール**:
-   * 各社公式 Pricing ページを一括確認したい場合は、以下を実行してください：
+   * これにより、`dist/llm_cost.png`、`dist/index.html`、`dist/table.md` が一括再生成されます。
+5. **ステップ 5: コード & ドキュメントの品質検証 (Lint)**
+   * 以下を実行し、Ruff、Pylance 型チェック、markdownlint がすべて PASS することを確認します：
 
      ```bash
-     .venv/bin/python src/check_prices.py
+     .venv/bin/python lint.py
      ```
+
+6. **ステップ 6: ユーザーへの完了報告**
+   * 更新前後のモデル名・単価の差分、Qiita用テーブル（`dist/table.md`）の順位変動、最新グラフのサマリをユーザーに報告します。
+
+### 価格調査補助ツール
+
+各社公式 Pricing ページを一括確認したい場合は、以下を実行してください：
+
+```bash
+.venv/bin/python src/check_prices.py
+```
 
 ---
 

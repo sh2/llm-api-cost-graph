@@ -1,0 +1,123 @@
+"""スロット情報更新 & 旧モデル自動アーカイブスクリプト.
+
+data/slots.json の指定スロットを新モデル情報に更新し、
+旧モデル情報を data/archive.json に日付付きで自動退避します。
+"""
+
+import argparse
+import datetime
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+SLOTS_PATH = ROOT_DIR / "data" / "slots.json"
+ARCHIVE_PATH = ROOT_DIR / "data" / "archive.json"
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Update a slot and archive the old model information.")
+    parser.add_argument("--provider", required=True, help="Provider name (e.g., Google, OpenAI, Anthropic)")
+    parser.add_argument("--slot", required=True, help="Slot name (e.g., Flash, Astra, Pro, Haiku)")
+    parser.add_argument("--model", required=True, help="New model name (e.g., Gemini 3.9 Flash)")
+    parser.add_argument("--input", required=True, type=float, help="Input cost per 1M tokens ($)")
+    parser.add_argument("--output", required=True, type=float, help="Output cost per 1M tokens ($)")
+    parser.add_argument("--ref", default=None, help="Reference URL (default: keep existing reference URL)")
+    parser.add_argument("--note", default="", help="Note for the slot (e.g., Promo rate through 2026-12)")
+    return parser.parse_args()
+
+
+def load_json(path: Path) -> Any:
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_json(path: Path, data: Any):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def main():
+    args = parse_args()
+
+    # 1. slots.json の読み込み
+    slots_data = load_json(SLOTS_PATH)
+    if not isinstance(slots_data, dict) or "slots" not in slots_data or not isinstance(slots_data["slots"], list):
+        print(f"Error: Invalid format in {SLOTS_PATH}")
+        sys.exit(1)
+
+    slots: list[dict[str, Any]] = slots_data["slots"]
+
+    # 2. 該当スロットの検索 (大文字小文字を許容して照合)
+    target_idx = None
+    for i, s in enumerate(slots):
+        if (
+            str(s.get("provider", "")).strip().lower() == args.provider.strip().lower()
+            and str(s.get("slot", "")).strip().lower() == args.slot.strip().lower()
+        ):
+            target_idx = i
+            break
+
+    if target_idx is None:
+        print(f"Error: Slot not found for Provider='{args.provider}', Slot='{args.slot}'.")
+        print("Available slots:")
+        for s in slots:
+            print(f"  - {s.get('provider')}: {s.get('slot')} ({s.get('model')})")
+        sys.exit(1)
+
+    old_slot = slots[target_idx]
+    today_str = datetime.date.today().isoformat()
+
+    # 3. 旧モデル情報を archive.json に退避
+    archive_data = load_json(ARCHIVE_PATH)
+    if not isinstance(archive_data, list):
+        archive_data = []
+
+    archived_entry = {
+        "provider": old_slot.get("provider"),
+        "slot": old_slot.get("slot"),
+        "model": old_slot.get("model"),
+        "input_cost_per_1m": old_slot.get("input_cost_per_1m"),
+        "output_cost_per_1m": old_slot.get("output_cost_per_1m"),
+        "reference_url": old_slot.get("reference_url"),
+        "note": old_slot.get("note", ""),
+        "archived_date": today_str,
+    }
+    archive_data.insert(0, archived_entry)
+    save_json(ARCHIVE_PATH, archive_data)
+    print(f"✓ Archived old model to {ARCHIVE_PATH}:")
+    print(f"    {old_slot.get('provider')} / {old_slot.get('slot')}: {old_slot.get('model')} (Archived on {today_str})")
+
+    # 4. slots.json のスロットを新モデル情報で更新
+    ref_url = args.ref if args.ref is not None else old_slot.get("reference_url", "")
+    new_slot = {
+        "provider": old_slot.get("provider"),  # 正式なプロバイダ表記を維持
+        "slot": old_slot.get("slot"),  # 正式なスロット表記を維持
+        "model": args.model.strip(),
+        "input_cost_per_1m": float(args.input),
+        "output_cost_per_1m": float(args.output),
+        "reference_url": ref_url,
+        "note": args.note.strip(),
+    }
+    slots[target_idx] = new_slot
+    save_json(SLOTS_PATH, slots_data)
+    print(f"✓ Updated slot in {SLOTS_PATH}:")
+    print(f"    Model: {new_slot['model']}")
+    print(f"    Input: ${new_slot['input_cost_per_1m']:.4f} / 1M tokens")
+    print(f"    Output: ${new_slot['output_cost_per_1m']:.4f} / 1M tokens")
+    print(f"    Reference: {new_slot['reference_url']}")
+    if new_slot["note"]:
+        print(f"    Note: {new_slot['note']}")
+
+    print("\nNext steps to finalize:")
+    print("1. Update README.md slot table if needed.")
+    print("2. Run `.venv/bin/python build.py` to regenerate dist/ artifacts.")
+    print("3. Run `.venv/bin/python lint.py` to ensure code and docs quality.")
+
+
+if __name__ == "__main__":
+    main()

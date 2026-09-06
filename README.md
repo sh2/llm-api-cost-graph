@@ -15,7 +15,8 @@
 │   ├── graph.py               # グラフ画像生成 (dist/llm_cost.png)
 │   ├── generate_html.py       # HTMLダッシュボード生成 (dist/index.html)
 │   ├── generate_tables.py     # Qiita用Markdownテーブル生成 (dist/table.md)
-│   └── check_prices.py        # 各社公式PricingページURL＆スロット確認ツール
+│   ├── check_prices.py        # 各社公式PricingページURL＆スロット確認ツール
+│   └── update_slot.py         # スロット更新＆旧モデル自動アーカイブツール
 ├── dist/                      # 【ビルド生成物 (git除外)】
 │   ├── llm_cost.png           # コスト比較グラフ画像
 │   ├── index.html             # インタラクティブHTMLダッシュボード（閲覧用）
@@ -109,7 +110,15 @@
 新世代モデルが登場した際は、チャットで AI に指示してください：
 > 「Google の Flash スロットを Gemini 3.9 Flash ($0.8 / $4.0) に更新して」
 
-AI が `data/slots.json` の更新、`data/archive.json` への履歴退避、`build.py` の実行（グラフ・HTML・テーブル再生成）を一括で実施します。
+AI は [AGENTS.md](file:///nfs/work/20260815_cost-graph/AGENTS.md) のプロトコルに従い、専用スクリプト `src/update_slot.py` で**旧モデルのアーカイブ退避**と `data/slots.json` の更新、ドキュメント同期、一括ビルド、Lint までを一貫して実行します。
+
+手動で行う場合は以下を実行します：
+
+```bash
+.venv/bin/python src/update_slot.py --provider Google --slot Flash --model "Gemini 3.9 Flash" --input 0.8 --output 4.0
+.venv/bin/python build.py
+.venv/bin/python lint.py
+```
 
 ### 6. コード & ドキュメントの品質検証 (Lint & Type Check)
 
