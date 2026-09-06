@@ -10,21 +10,21 @@
 20260815_cost-graph/
 ├── data/                      # データディレクトリ
 │   ├── slots.json             # 【マスターデータ】全22スロットの定義・最新価格
-│   ├── archive.json           # 過去世代モデルの価格履歴アーカイブ
-│   └── legacy/                # 旧Excelファイルや一時データの退避場所
+│   └── archive.json           # 過去世代モデルの価格履歴アーカイブ
 ├── src/                       # 生成スクリプト群
 │   ├── graph.py               # グラフ画像生成 (dist/llm_cost.png)
 │   ├── generate_html.py       # HTMLダッシュボード生成 (dist/index.html)
 │   ├── generate_tables.py     # Qiita用Markdownテーブル生成 (dist/table.md)
 │   └── check_prices.py        # 各社公式PricingページURL＆スロット確認ツール
-├── dist/                      # 【生成成果物】
+├── dist/                      # 【ビルド生成物 (git除外)】
 │   ├── llm_cost.png           # コスト比較グラフ画像
 │   ├── index.html             # インタラクティブHTMLダッシュボード（閲覧用）
 │   └── table.md               # Qiita貼り付け用Markdownテーブル（2枚）
 ├── build.py                   # 全成果物の一括ビルドスクリプト
-├── lint.py                    # Python & Markdown の Lint/Format 一括チェック
-├── pyproject.toml             # Ruff (Python Linter) 設定
+├── lint.py                    # Python & Markdown の Lint/Format/Type 一括チェック
+├── pyproject.toml             # Ruff & Pylance (Pyright) 設定
 ├── .markdownlint.json         # markdownlint 設定
+├── .gitignore                 # Git 除外設定
 ├── AGENTS.md                  # 調査プロトコル & エージェント指示書
 └── README.md                  # 本ドキュメント
 ```
@@ -59,9 +59,6 @@
 | 20 | | Flash | Qwen3.8-Flash | $0.15 | $0.45 | $0.60 |
 | 21 | **DeepSeek** | Pro | DeepSeek-V4-Pro | $0.435 | $0.87 | $1.305 |
 | 22 | | Flash | DeepSeek-V4-Flash | $0.14 | $0.28 | $0.42 |
-
-* ※**Amazon Nova**、**MiniMax**、および OpenAI の **Pro モデル**（$100超の高額モデル）は対象外です。
-* ※中国系企業の並び順は `Moonshot AI` → `Z.ai` → `Alibaba` → `DeepSeek` です。
 
 ---
 
