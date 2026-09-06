@@ -15,6 +15,7 @@
 │   ├── slots.json             # 【マスターデータ】全22スロットの定義・最新価格
 │   └── archive.json           # 過去世代モデルの価格履歴アーカイブ
 ├── src/                       # 生成スクリプト群
+│   ├── common.py              # 【共通モジュール】定数・計算式・データローダー＆検証
 │   ├── graph.py               # グラフ画像生成 (dist/llm_cost_by_price.png, llm_cost_by_provider.png, llm_cost_agent_by_price.png)
 │   ├── generate_html.py       # HTMLダッシュボード生成 (dist/index.html)
 │   ├── generate_tables.py     # Qiita用Markdownテーブル生成 (dist/table.md)
@@ -151,7 +152,7 @@ AI からの完了報告と変更差分を確認し、問題がなければチ�
   * 最新グラフ画像のプレビュー、全カラムでの昇順・降順ソート、プロバイダ絞り込み、インクリメンタル検索が利用できます。
 * **Qiita 記事へ貼り付ける**:
   * `dist/table.md` を開きます。
-  * 用途に合わせて、生成済みの 2 枚の表（**表 1: プロバイダー順**、**表 2: 合計コストが安い順ランキング**）をそのまま Qiita 記事へコピー＆ペーストできます。
+  * 用途に合わせて、生成済みの 3 枚の表（**表 1: プロバイダー＆モデル順**、**表 2: 標準価格が安い順ランキング**、**表 3: コーディングエージェント実効コスト順ランキング**）をそのまま Qiita 記事へコピー＆ペーストできます。
 
 ---
 
@@ -167,7 +168,7 @@ AI が裏側で自動実行している各スクリプトは、開発や手動�
 .venv/bin/python build.py
 ```
 
-* 出力: `dist/llm_cost_by_price.png` (価格順), `dist/llm_cost_by_provider.png` (プロバイダー順), `dist/index.html`, `dist/table.md`
+* 出力: `dist/llm_cost_by_price.png` (価格順), `dist/llm_cost_by_provider.png` (プロバイダー順), `dist/llm_cost_agent_by_price.png` (エージェント順), `dist/index.html`, `dist/table.md`
 
 ### 2. スロット情報の更新 & 自動アーカイブ (`src/update_slot.py`)
 

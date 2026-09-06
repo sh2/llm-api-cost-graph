@@ -1,21 +1,13 @@
 """スロット一覧および各社公式Pricing URL確認スクリプト (data/slots.json)."""
 
-import json
-from pathlib import Path
-
-ROOT_DIR = Path(__file__).resolve().parent.parent
-SLOTS_PATH = ROOT_DIR / "data" / "slots.json"
+from common import SLOTS_PATH, load_slots_raw
 
 
 def main():
-    if not SLOTS_PATH.exists():
-        print(f"Error: {SLOTS_PATH} not found")
+    slots = load_slots_raw(SLOTS_PATH)
+    if not slots:
+        print(f"Error: No slots found in {SLOTS_PATH}")
         return
-
-    with open(SLOTS_PATH, encoding="utf-8") as f:
-        data = json.load(f)
-
-    slots = data["slots"] if isinstance(data, dict) and "slots" in data else data
 
     print("\n" + "=" * 105)
     print(f"  LLM API 固定 22 スロット一覧 & 公式 Reference URL ({len(slots)} slots)")

@@ -26,6 +26,7 @@ indent-style = "space"
 venvPath = "."
 venv = ".venv"
 include = ["src", "build.py", "lint.py"]
+extraPaths = ["src"]
 exclude = [
     "**/node_modules",
     "**/__pycache__",

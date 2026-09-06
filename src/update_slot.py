@@ -11,9 +11,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-SLOTS_PATH = ROOT_DIR / "data" / "slots.json"
-ARCHIVE_PATH = ROOT_DIR / "data" / "archive.json"
+from common import ARCHIVE_PATH, SLOTS_PATH
 
 
 def parse_args():

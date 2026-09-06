@@ -80,6 +80,24 @@ def main():
             if not run_cmd(md_cmd, "markdownlint"):
                 success = False
 
+    # 3. Data Validation (data/slots.json)
+    if not args.py_only and not args.md_only:
+        print("\n==========================================")
+        print("  Checking Data Integrity (data/slots.json)")
+        print("==========================================")
+        sys.path.insert(0, str(ROOT_DIR / "src"))
+        from common import load_slots_raw, validate_slots
+
+        slots = load_slots_raw()
+        valid, errors = validate_slots(slots)
+        if valid:
+            print(f"✓ Data integrity check passed ({len(slots)} slots verified).")
+        else:
+            print(f"✗ Data integrity check failed ({len(errors)} error(s)):")
+            for err in errors:
+                print(f"    - {err}")
+            success = False
+
     print("\n==========================================")
     if success:
         print("🎉 All linters & type checks passed successfully!")

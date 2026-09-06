@@ -11,8 +11,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-SLOTS_PATH = ROOT_DIR / "data" / "slots.json"
+from common import (
+    AGENT_CACHE_RATIO,
+    AGENT_INPUT_RATIO,
+    AGENT_OUTPUT_RATIO,
+    PROVIDER_COLORS,
+    PROVIDER_ORDER,
+    ROOT_DIR,
+    SLOTS_PATH,
+)
+
 OUT_PRICE_PNG = ROOT_DIR / "dist" / "llm_cost_by_price.png"
 OUT_PNG = OUT_PRICE_PNG  # 後方互換性
 OUT_PROVIDER_PNG = ROOT_DIR / "dist" / "llm_cost_by_provider.png"
@@ -23,34 +31,9 @@ CACHE_COL = "$ / 1M cache read tokens"
 OUTPUT_COL = "$ / 1M output tokens"
 AGENT_COST_COL = "Agent Task Cost ($)"
 
-# コーディングエージェント標準シナリオ (案C: Anormaly社実測値準拠)
-AGENT_INPUT_RATIO = 0.01  # 新規入力 (ミス 1.0% = 10,000 tokens / 1M)
-AGENT_CACHE_RATIO = 0.99  # キャッシュ入力 (ヒット 99.0% = 990,000 tokens / 1M)
-AGENT_OUTPUT_RATIO = 0.0035  # 出力 (対入力 0.35% = 3,500 tokens / 1M)
-
-provider_colors_aa = {
-    "Anthropic": "#CC785C",
-    "OpenAI": "#1F1F1F",
-    "Google": "#33A853",
-    "xAI": "#7068D3",
-    "Moonshot AI": "#047AFE",
-    "Alibaba": "#FF7019",
-    "Meta": "#0088F4",
-    "DeepSeek": "#2243E3",
-    "Z.ai": "#2A82EF",
-}
-
-provider_order = [
-    "OpenAI",
-    "Anthropic",
-    "Google",
-    "xAI",
-    "Meta",
-    "Moonshot AI",
-    "Z.ai",
-    "Alibaba",
-    "DeepSeek",
-]
+# 後方互換エイリアス
+provider_colors_aa = PROVIDER_COLORS
+provider_order = PROVIDER_ORDER
 
 
 def load_data(slots_path: Path, date_override: str | None = None, sort_by: str = "price"):

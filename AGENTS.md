@@ -118,8 +118,7 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
 
 * **参照先**: `https://artificialanalysis.ai/` のプロバイダー/モデル比較チャートで使われているカラーコード（Hex）
 * **定義先**:
-  * `src/graph.py` の `provider_colors_aa`
-  * `src/generate_html.py` の `PROVIDER_COLORS`
+  * `src/common.py` の `PROVIDER_COLORS`
 * **新規プロバイダー追加時**:
   1. `artificialanalysis.ai` 上で割り当てられているカラーコード（Hex）を最優先で採用・設定する。
   2. 万が一 AA に未掲載のプロバイダーの場合は、公式ロゴ等のブランドカラーを暫定設定し、AA 掲載時に同期する。
@@ -188,14 +187,10 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
 ### ③ 表示・スタイル設定の同期
 
 1. **ブランドカラーの追加**:
-   * `src/graph.py` の `provider_colors_aa`
-   * `src/generate_html.py` の `PROVIDER_COLORS`
-   * Artificial Analysis（`https://artificialanalysis.ai/`）のカラーコード（Hex）を設定します。
+   * `src/common.py` の `PROVIDER_COLORS` に Artificial Analysis（`https://artificialanalysis.ai/`）のカラーコード（Hex）を追加します。
 2. **表示順序リストの追加**:
-   * `src/graph.py` の `provider_order`
-   * `src/generate_html.py` の `PROVIDER_ORDER`
-   * `src/generate_tables.py` の `PROVIDER_ORDER`
-   * リスト内の適切な位置にプロバイダー名を追加します。
+   * `src/common.py` の `PROVIDER_ORDER` リスト内の適切な位置にプロバイダー名を追加します。
+   * ※ これにより、グラフ生成・HTMLダッシュボード・Markdown表の全成果物に自動反映されます。
 
 ### ④ ドキュメントの同期
 
@@ -212,7 +207,7 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
 
 ## 6. コード・ドキュメント品質管理 (Lint プロトコル)
 
-Python ソースコード (`.py`) および Markdown ファイル (`.md`) を作成・編集した際は、**必ず完了報告前に lint を通してください**。
+Python ソースコード (`.py`)、Markdown ファイル (`.md`)、およびマスターデータ (`data/slots.json`) を作成・編集した際は、**必ず完了報告前に lint を通してください**。
 
 ### ① Lint 一括実行
 
@@ -224,6 +219,7 @@ Python ソースコード (`.py`) および Markdown ファイル (`.md`) を作
 
 * **Python**: `ruff` による構文・スタイル・フォーマット検証、および `Pylance` (`pyright`) による静的型チェック
 * **Markdown**: `markdownlint-cli` による記法・空行・構造検証
+* **データ整合性**: `src/common.py` の `validate_slots` による 22スロット完全性・必須フィールド・非負価格の検証
 
 ### ② 自動修復
 

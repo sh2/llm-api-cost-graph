@@ -2,61 +2,27 @@
 
 import argparse
 import datetime
-import json
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-SLOTS_PATH = ROOT_DIR / "data" / "slots.json"
-OUT_TABLE = ROOT_DIR / "dist" / "table.md"
+from common import (
+    DIST_DIR,
+    PROVIDER_ORDER,
+    SLOTS_PATH,
+    enrich_slot,
+    fmt_usd,
+    load_slots_raw,
+)
 
-PROVIDER_ORDER = [
-    "OpenAI",
-    "Anthropic",
-    "Google",
-    "xAI",
-    "Meta",
-    "Moonshot AI",
-    "Z.ai",
-    "Alibaba",
-    "DeepSeek",
-]
-
-
-def fmt_usd(val: float) -> str:
-    """USD金額を適切な桁数で整形 ($0.10, $0.435, $10.00 など)."""
-    s = f"{val:.4f}".rstrip("0").rstrip(".")
-    # 小数第2位までは最低限表示
-    parts = s.split(".")
-    if len(parts) == 1:
-        return f"${parts[0]}.00"
-    elif len(parts[1]) == 1:
-        return f"${parts[0]}.{parts[1]}0"
-    return f"${s}"
+OUT_TABLE = DIST_DIR / "table.md"
 
 
 def generate_markdown_tables(slots_data: list, date_str: str) -> str:
     items = []
     for s in slots_data:
-        inp = float(s.get("input_cost_per_1m", 0.0))
-        cache_val = s.get("cache_read_cost_per_1m")
-        cache = float(cache_val) if cache_val is not None else inp
-        out = float(s.get("output_cost_per_1m", 0.0))
-        tot = round(inp + out, 4)
-        agent_cost = round(0.99 * cache + 0.01 * inp + 0.0035 * out, 4)
-        items.append(
-            {
-                "provider": s.get("provider", ""),
-                "slot": s.get("slot", ""),
-                "model": s.get("model", ""),
-                "input": inp,
-                "cache": cache,
-                "output": out,
-                "total": tot,
-                "agent_cost": agent_cost,
-                "url": s.get("reference_url", ""),
-                "note": s.get("note", ""),
-            }
-        )
+        if "agent_cost" in s:
+            items.append(dict(s))
+        else:
+            items.append(enrich_slot(s))
 
     # --- 1. プロバイダー＆モデル順の表 ---
     def prov_sort_key(x):
@@ -171,16 +137,7 @@ def main():
     parser.add_argument("--out", default=str(OUT_TABLE), help="Path to output table.md")
     args = parser.parse_args()
 
-    with open(args.slots, encoding="utf-8") as f:
-        data = json.load(f)
-
-    if isinstance(data, dict) and "slots" in data and isinstance(data["slots"], list):
-        slots_list = data["slots"]
-    elif isinstance(data, list):
-        slots_list = data
-    else:
-        slots_list = []
-
+    slots_list = load_slots_raw(Path(args.slots))
     date_str = datetime.date.today().isoformat()
 
     md_content = generate_markdown_tables(slots_list, date_str)

@@ -5,59 +5,25 @@ import datetime
 import json
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-SLOTS_PATH = ROOT_DIR / "data" / "slots.json"
-OUT_HTML = ROOT_DIR / "dist" / "index.html"
+from common import (
+    DIST_DIR,
+    PROVIDER_ORDER,
+    SLOTS_PATH,
+    enrich_slot,
+    load_slots_raw,
+)
 
-PROVIDER_COLORS = {
-    "Anthropic": "#CC785C",
-    "OpenAI": "#1F1F1F",
-    "Google": "#33A853",
-    "xAI": "#7068D3",
-    "Moonshot AI": "#047AFE",
-    "Alibaba": "#FF7019",
-    "Meta": "#0088F4",
-    "DeepSeek": "#2243E3",
-    "Z.ai": "#2A82EF",
-}
-
-PROVIDER_ORDER = [
-    "OpenAI",
-    "Anthropic",
-    "Google",
-    "xAI",
-    "Meta",
-    "Moonshot AI",
-    "Z.ai",
-    "Alibaba",
-    "DeepSeek",
-]
+OUT_HTML = DIST_DIR / "index.html"
 
 
 def generate_html(slots_data: list, date_str: str) -> str:
     enriched = []
     for s in slots_data:
-        inp = float(s.get("input_cost_per_1m", 0.0))
-        cache_val = s.get("cache_read_cost_per_1m")
-        cache = float(cache_val) if cache_val is not None else inp
-        out = float(s.get("output_cost_per_1m", 0.0))
-        tot = round(inp + out, 4)
-        agent_cost = round(0.99 * cache + 0.01 * inp + 0.0035 * out, 4)
-        enriched.append(
-            {
-                "provider": s.get("provider", ""),
-                "slot": s.get("slot", ""),
-                "model": s.get("model", ""),
-                "input": inp,
-                "cache": cache,
-                "output": out,
-                "total": tot,
-                "agent_cost": agent_cost,
-                "url": s.get("reference_url", ""),
-                "note": s.get("note", ""),
-                "color": PROVIDER_COLORS.get(s.get("provider", ""), "#64748B"),
-            }
-        )
+        # 既に enrich 済みの場合はそのまま、生データの場合は enrich_slot を適用
+        if "color" in s and "agent_cost" in s:
+            enriched.append(dict(s))
+        else:
+            enriched.append(enrich_slot(s))
 
     # エージェント実効コスト順で初期化
     enriched.sort(key=lambda x: (x["agent_cost"], x["model"]))
@@ -502,16 +468,7 @@ def main():
     parser.add_argument("--out", default=str(OUT_HTML), help="Path to output index.html")
     args = parser.parse_args()
 
-    with open(args.slots, encoding="utf-8") as f:
-        data = json.load(f)
-
-    if isinstance(data, dict) and "slots" in data and isinstance(data["slots"], list):
-        slots_list = data["slots"]
-    elif isinstance(data, list):
-        slots_list = data
-    else:
-        slots_list = []
-
+    slots_list = load_slots_raw(Path(args.slots))
     date_str = datetime.date.today().isoformat()
 
     html_str = generate_html(slots_list, date_str)
