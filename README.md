@@ -63,73 +63,113 @@
 
 ---
 
-## 🚀 使い方
+## 🔄 運用ワークフロー（AI 駆動）
 
-### 1. 全成果物の一括ビルド
+本ツールでは、**人間がターミナルで Python コマンドを直接叩く必要はありません**。
+日常の操作は **「チャットで AI に自然言語で指示する」** ことと、**「生成された成果物を活用する（ブラウザ閲覧 / Qiita へ貼り付け）」** ことだけで完結します。
 
-`data/slots.json` を更新した後、ルート直下で以下を実行します：
+### 📊 ワークフロー図解
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 👤 人間（ユーザー）
+    participant AI as 🤖 AI エージェント
+    participant Tool as ⚙️ プロジェクトツール<br/>(update_slot / build / lint)
+    participant Artifacts as 📁 成果物 (dist/)
+
+    Note over User,AI: 【1. 指示出し】
+    User->>AI: チャットで自然言語指示<br/>「Google Flash を Gemini 3.9 Flash ($0.8/$4.0) に更新して」
+
+    Note over AI,Tool: 【2. 自律バックグラウンド実行】
+    AI->>Tool: ① スロット更新 & 旧モデル自動アーカイブ (src/update_slot.py)
+    AI->>Tool: ② ドキュメント同期 (README.md)
+    AI->>Tool: ③ 全成果物の一括ビルド (build.py)
+    Tool-->>Artifacts: グラフ画像(PNG)・HTML・Qiita用表を自動生成
+    AI->>Tool: ④ 品質検証 (lint.py: Ruff / Pylance / markdownlint)
+
+    Note over User,AI: 【3. 完了報告】
+    AI->>User: 変更前後の差分・順位変動・最新グラフのサマリを報告
+
+    Note over User,Artifacts: 【4. 成果物の活用】
+    User->>Artifacts: dist/index.html をブラウザで開いて確認・分析
+    User->>Artifacts: dist/table.md を Qiita 記事へコピペ
+```
+
+---
+
+### 👤 人間（ユーザー）が行うこと
+
+人間が行う操作は以下の **2 つだけ** です：
+
+#### 1. チャットで AI に指示する
+
+モデルの世代交代や価格改定、調査が必要になったら、チャット欄で自然言語で AI に指示します。
+
+* **新モデルへの更新指示例**:
+  > 「Google の Flash スロットを Gemini 3.9 Flash ($0.8 / $4.0) に更新して」
+* **価格改定の反映指示例**:
+  > 「Claude Sonnet 5 が値下げされたので Input $2.5 / Output $12.5 に更新して」
+* **最新情報の調査依頼例**:
+  > 「各社の最新 Pricing をチェックして、新モデルが出ていれば反映して」
+* **再ビルド指示例**:
+  > 「最新データでグラフと Qiita 用テーブルを再ビルドして」
+
+AI は [AGENTS.md](file:///nfs/work/20260815_cost-graph/AGENTS.md) のプロトコルに従い、**旧モデルのアーカイブ退避・マスター更新・ドキュメント同期・一括ビルド・品質検証 (Lint) までを自律的に全自動で完遂**し、結果を報告します。
+
+#### 2. 生成された成果物を活用する
+
+AI の完了報告後、`dist/` ディレクトリに生成された成果物を用途に応じて利用します。
+
+* **ブラウザで確認・分析する**:
+  * `dist/index.html` をブラウザで直接開きます。
+  * 最新グラフ画像のプレビュー、全カラムでの昇順・降順ソート、プロバイダ絞り込み、インクリメンタル検索が利用できます。
+* **Qiita 記事へ貼り付ける**:
+  * `dist/table.md` を開きます。
+  * 用途に合わせて、生成済みの 2 枚の表（**表 1: プロバイダー順**、**表 2: 合計コストが安い順**）をそのまま Qiita 記事へコピー＆ペーストできます。
+
+---
+
+## 🛠️ CLI リファレンス（手動・開発者用）
+
+AI が裏側で自動実行している各プログラムは、開発や手動メンテナンス時にターミナルから直接実行することも可能です。
+
+### 1. 全成果物の一括ビルド (`build.py`)
+
+`data/slots.json` をもとに、`dist/` 配下の全成果物（グラフ画像・HTML・Qiita用表）を一括生成します：
 
 ```bash
 .venv/bin/python build.py
 ```
 
-以下の 3 つの成果物が `dist/` に自動生成されます：
+* 出力: `dist/llm_cost.png`, `dist/index.html`, `dist/table.md`
 
-1. **`dist/llm_cost.png`**: 最新の比較棒グラフ画像（凡例右上配置）
-2. **`dist/index.html`**: インタラクティブHTMLダッシュボード
-3. **`dist/table.md`**: Qiita 貼り付け用 Markdown テーブル
+### 2. スロット情報の更新 & 自動アーカイブ (`src/update_slot.py`)
 
-### 2. ブラウザで確認する（HTMLダッシュボード）
-
-`dist/index.html` をブラウザで直接開きます。
-
-* **特徴**:
-  * 最新の比較グラフ（`llm_cost.png`）を上部にプレビュー表示
-  * 表の全カラム（No, プロバイダー, スロット, モデル名, Input単価, Output単価, 合計金額）で昇順・降順ソートが可能
-  * プロバイダー別の絞り込みボタン（OpenAI, Anthropic, Google...）
-  * インクリメンタル検索ボックス（モデル名・スロット名で即座にフィルタ）
-  * 各社公式 Pricing ページへの外部リンク付き
-
-### 3. Qiita 記事へ貼り付ける（Markdown テーブル）
-
-`dist/table.md` を開くと、以下の 2 枚の表が生成されています。用途に応じてそのまま Qiita 記事にコピペできます：
-
-* **表 1: プロバイダー & モデル順**（各社ごとに上位から下位へ並んだ整理表）
-* **表 2: コストが安い順（昇順）**（合計価格が最も安いモデルから昇順に並んだ比較表）
-
-### 4. 価格確認 & 公式URLのチェック
-
-各スロットの最新単価と公式確認用 URL をターミナルに一覧表示します：
-
-```bash
-.venv/bin/python src/check_prices.py
-```
-
-### 5. スロット情報の更新（新世代モデルへの切り替え）
-
-新世代モデルが登場した際は、チャットで AI に指示してください：
-> 「Google の Flash スロットを Gemini 3.9 Flash ($0.8 / $4.0) に更新して」
-
-AI は [AGENTS.md](file:///nfs/work/20260815_cost-graph/AGENTS.md) のプロトコルに従い、専用スクリプト `src/update_slot.py` で**旧モデルのアーカイブ退避**と `data/slots.json` の更新、ドキュメント同期、一括ビルド、Lint までを一貫して実行します。
-
-手動で行う場合は以下を実行します：
+旧モデル情報を `data/archive.json` に自動退避し、`data/slots.json` を新モデル情報に安全に更新します：
 
 ```bash
 .venv/bin/python src/update_slot.py --provider Google --slot Flash --model "Gemini 3.9 Flash" --input 0.8 --output 4.0
-.venv/bin/python build.py
-.venv/bin/python lint.py
 ```
 
-### 6. コード & ドキュメントの品質検証 (Lint & Type Check)
+### 3. コード & ドキュメントの品質検証 (`lint.py`)
 
-Python スクリプトや Markdown ファイルを編集した際は、以下で lint を通します（Python は **Ruff** + **Pylance/Pyright**、Markdown は **markdownlint**）：
+Python（Ruff 構文/フォーマット、Pylance 静的型チェック）および Markdown（markdownlint）を一括検証します：
 
 ```bash
-# 一括検証 (Ruff構文/フォーマット、Pylance型チェック、markdownlint)
+# 一括検証
 .venv/bin/python lint.py
 
 # 自動修復 (フォーマット崩れや行末空白などを一括修正)
 .venv/bin/python lint.py --fix
+```
+
+### 4. 価格確認 & 公式 URL のチェック (`src/check_prices.py`)
+
+全 22 スロットの最新単価と公式 Pricing ページ URL をターミナルに一覧表示します：
+
+```bash
+.venv/bin/python src/check_prices.py
 ```
 
 ---
