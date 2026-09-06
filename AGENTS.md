@@ -158,7 +158,45 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
 
 ---
 
-## 5. コード・ドキュメント品質管理 (Lint プロトコル)
+## 5. 新規プロバイダー・スロット追加プロトコル
+
+新しい LLM プロバイダーや新規スロットを追加する際は、以下の手順に従って関連ファイルを同期してください。
+
+### ① スロット設計と価格調査
+
+1. **スロットの選定**: 各社のラインナップから「フラグシップ（上位推論）」、「主力（中位バランス）」、「軽量・最安（下位）」などの代表的な 1〜3 枠を決定します。
+2. **単価の調査と正規化**: 本ドキュメントの「3. 価格調査の標準プロトコル」に基づき、公式 Pricing ページ（一次情報）から 1M tokens あたりの USD 単価を取得・正規化します。
+
+### ② データ追加 (`data/slots.json`)
+
+`data/slots.json` のスロット配列に新しいスロット定義（provider, slot, model, input_cost_per_1m, output_cost_per_1m, reference_url, note）を追加します。
+
+### ③ 表示・スタイル設定の同期
+
+1. **ブランドカラーの追加**:
+   * `src/graph.py` の `provider_colors_aa`
+   * `src/generate_html.py` の `PROVIDER_COLORS`
+   * Artificial Analysis（`https://artificialanalysis.ai/`）のカラーコード（Hex）を設定します。
+2. **表示順序リストの追加**:
+   * `src/graph.py` の `provider_order`
+   * `src/generate_html.py` の `PROVIDER_ORDER`
+   * `src/generate_tables.py` の `PROVIDER_ORDER`
+   * リスト内の適切な位置にプロバイダー名を追加します。
+
+### ④ ドキュメントの同期
+
+1. **AGENTS.md**: Section 1（対象プロバイダーリスト）、Section 2（固定スロット一覧表）、Section 3 ①（公式 Pricing URL）を更新します。
+2. **README.md**: 概要文（社数・スロット数）および「スロット一覧」テーブルを更新します。
+
+### ⑤ ビルド・品質検証・報告
+
+1. `.venv/bin/python build.py` を実行して全成果物を再生成します。
+2. `.venv/bin/python lint.py` を実行してエラーがないことを確認します。
+3. ユーザーに変更内容を報告し、確認を待ちます（※自律コミットは禁止）。
+
+---
+
+## 6. コード・ドキュメント品質管理 (Lint プロトコル)
 
 Python ソースコード (`.py`) および Markdown ファイル (`.md`) を作成・編集した際は、**必ず完了報告前に lint を通してください**。
 
@@ -183,7 +221,7 @@ Python ソースコード (`.py`) および Markdown ファイル (`.md`) を作
 
 ---
 
-## 6. Git 操作ポリシー
+## 7. Git 操作ポリシー
 
 * **自律コミットの禁止**: AI エージェントは、勝手に `git commit` を実行してはなりません。
 * **明確な指示が必須**: コミットは、ユーザーから「コミットしてください」等の**明確な指示があった場合のみ**実行してください。
