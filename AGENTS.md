@@ -33,28 +33,28 @@ AI エージェントが本プロジェクトで作業を行う際は、以下�
 
 | No | プロバイダー | スロット名 (Slot) | 説明 / 位置づけ | 現在の対象モデル (2026年9月基準) |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | **OpenAI** | `Astra` | 最上位・フロンティア | GPT-6 Astra |
-| 2 | | `Sol` | 上位・高性能 | GPT-5.6 Sol |
-| 3 | | `Terra` | 中位・バランス | GPT-5.6 Terra |
-| 4 | | `Luna` | 下位・超軽量最安 | GPT-5.6 Luna |
-| 5 | **Anthropic** | `Mythos` | 最上位・研究向け | Claude Mythos 5.1 |
-| 6 | | `Fable` | 上位・GAフラグシップ | Claude Fable 5.1 |
+| 1 | **OpenAI** | `Luna` | 下位・超軽量最安 | GPT-5.6 Luna |
+| 2 | | `Terra` | 中位・バランス | GPT-5.6 Terra |
+| 3 | | `Sol` | 上位・高性能 | GPT-5.6 Sol |
+| 4 | | `Astra` | 最上位・フロンティア | GPT-6 Astra |
+| 5 | **Anthropic** | `Haiku` | 下位・高速軽量 | Claude Haiku 4.5 |
+| 6 | | `Sonnet` | 主力実用型 | Claude Sonnet 5 |
 | 7 | | `Opus` | 上位推論 | Claude Opus 5 |
-| 8 | | `Sonnet` | 主力実用型 | Claude Sonnet 5 |
-| 9 | | `Haiku` | 下位・高速軽量 | Claude Haiku 4.5 |
-| 10 | **Google** | `Pro` | 上位推論・長文 | Gemini 3.1 Pro Preview |
+| 8 | | `Fable` | 上位・GAフラグシップ | Claude Fable 5.1 |
+| 9 | | `Mythos` | 最上位・研究向け | Claude Mythos 5.1 |
+| 10 | **Google** | `Flash-Lite` | 下位・超軽量 | Gemini 3.5 Flash-Lite |
 | 11 | | `Flash` | 主力バランス型 | Gemini 3.8 Flash |
-| 12 | | `Flash-Lite` | 下位・超軽量 | Gemini 3.5 Flash-Lite |
+| 12 | | `Pro` | 上位推論・長文 | Gemini 3.1 Pro Preview |
 | 13 | **xAI** | `Grok` | 主力モデル (1スロット) | Grok 4.6 |
-| 14 | **Meta** | `Muse Spark` | 標準モデル | Muse Spark 1.3 |
-| 15 | | `Contributor` | Contributor版 (安価) | Muse Spark 1.3 Contributor |
+| 14 | **Meta** | `Contributor` | Contributor版 (安価) | Muse Spark 1.3 Contributor |
+| 15 | | `Muse Spark` | 標準モデル | Muse Spark 1.3 |
 | 16 | **Moonshot AI** | `Kimi` | 主力モデル (1スロット) | Kimi K3 |
-| 17 | **Z.ai** | `GLM` | 主力無印 | GLM-5.3 |
-| 18 | | `GLM-Flash` | 下位・軽量 | GLM-5.3-Flash |
-| 19 | **Alibaba** | `Max` | 最上位 | Qwen3.8-Max |
-| 20 | | `Flash` | 下位・軽量 | Qwen3.8-Flash |
-| 21 | **DeepSeek** | `Pro` | 上位・推論/Coding | DeepSeek-V4-Pro |
-| 22 | | `Flash` | 下位・最安 | DeepSeek-V4-Flash |
+| 17 | **Z.ai** | `GLM-Flash` | 下位・軽量 | GLM-5.3-Flash |
+| 18 | | `GLM` | 主力無印 | GLM-5.3 |
+| 19 | **Alibaba** | `Flash` | 下位・軽量 | Qwen3.8-Flash |
+| 20 | | `Max` | 最上位 | Qwen3.8-Max |
+| 21 | **DeepSeek** | `Flash` | 下位・最安 | DeepSeek-V4-Flash |
+| 22 | | `Pro` | 上位・推論/Coding | DeepSeek-V4-Pro |
 
 ---
 

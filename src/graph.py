@@ -98,6 +98,12 @@ def parse_args():
         default="both",
         help="Sort order: 'price' (ascending), 'provider' (by provider & model), or 'both' (default: both)",
     )
+    p.add_argument(
+        "--legend-loc",
+        choices=["auto", "upper right", "lower right"],
+        default="auto",
+        help="Legend placement: 'auto' (upper right for price, lower right for provider), or explicit location",
+    )
     return p.parse_args()
 
 
@@ -113,7 +119,7 @@ def lighten_color(color, amount=0.45):
     return tuple((1 - amount) * x + amount * 1.0 for x in c)
 
 
-def build_figure(df, date_str, xlim=None, title_suffix=""):
+def build_figure(df, date_str, xlim=None, title_suffix="", legend_loc="upper right"):
     if xlim is not None:
         plot_df = df[df["Sum"] <= xlim].copy()
     else:
@@ -173,28 +179,51 @@ def build_figure(df, date_str, xlim=None, title_suffix=""):
     ax.grid(axis="x", linestyle="--", alpha=0.5)
     ax.set_axisbelow(True)
 
-    # 凡例 (右上)
-    leg1 = ax.legend(
-        handles=prov_handles,
-        title="Provider",
-        loc="upper right",
-        bbox_to_anchor=(0.98, 0.98),
-        ncol=2,
-        frameon=True,
-        fontsize=9,
-        title_fontsize=10,
-    )
-    ax.add_artist(leg1)
-    ax.legend(
-        handles=token_handles,
-        title="Token Type",
-        loc="upper right",
-        bbox_to_anchor=(0.98, 0.74),
-        ncol=1,
-        frameon=True,
-        fontsize=9,
-        title_fontsize=10,
-    )
+    # 凡例の配置
+    if legend_loc == "lower right":
+        leg1 = ax.legend(
+            handles=prov_handles,
+            title="Provider",
+            loc="lower right",
+            bbox_to_anchor=(0.98, 0.17),
+            ncol=2,
+            frameon=True,
+            fontsize=9,
+            title_fontsize=10,
+        )
+        ax.add_artist(leg1)
+        ax.legend(
+            handles=token_handles,
+            title="Token Type",
+            loc="lower right",
+            bbox_to_anchor=(0.98, 0.03),
+            ncol=1,
+            frameon=True,
+            fontsize=9,
+            title_fontsize=10,
+        )
+    else:
+        leg1 = ax.legend(
+            handles=prov_handles,
+            title="Provider",
+            loc="upper right",
+            bbox_to_anchor=(0.98, 0.98),
+            ncol=2,
+            frameon=True,
+            fontsize=9,
+            title_fontsize=10,
+        )
+        ax.add_artist(leg1)
+        ax.legend(
+            handles=token_handles,
+            title="Token Type",
+            loc="upper right",
+            bbox_to_anchor=(0.98, 0.74),
+            ncol=1,
+            frameon=True,
+            fontsize=9,
+            title_fontsize=10,
+        )
     fig.tight_layout()
     return fig
 
@@ -202,12 +231,14 @@ def build_figure(df, date_str, xlim=None, title_suffix=""):
 def main():
     args = parse_args()
     slots_path = Path(args.slots)
+    prov_legend = args.legend_loc if args.legend_loc != "auto" else "lower right"
+    price_legend = args.legend_loc if args.legend_loc != "auto" else "upper right"
 
     if args.order == "both":
         # 1. 価格順 (dist/llm_cost.png)
         df_price, date_str = load_data(slots_path, args.date, sort_by="price")
         out_price = Path(args.out) if args.out else OUT_PNG
-        fig_price = build_figure(df_price, date_str, xlim=args.xlim)
+        fig_price = build_figure(df_price, date_str, xlim=args.xlim, legend_loc=price_legend)
         out_price.parent.mkdir(parents=True, exist_ok=True)
         fig_price.savefig(out_price, dpi=300, bbox_inches="tight")
         plt.close(fig_price)
@@ -216,14 +247,14 @@ def main():
         # 2. プロバイダー順 (dist/llm_cost_by_provider.png)
         df_prov, _ = load_data(slots_path, args.date, sort_by="provider")
         out_prov = OUT_PROVIDER_PNG
-        fig_prov = build_figure(df_prov, date_str, xlim=args.xlim, title_suffix="by Provider")
+        fig_prov = build_figure(df_prov, date_str, xlim=args.xlim, title_suffix="by Provider", legend_loc=prov_legend)
         fig_prov.savefig(out_prov, dpi=300, bbox_inches="tight")
         plt.close(fig_prov)
         print(f"saved (by provider): {out_prov}")
     elif args.order == "provider":
         df_prov, date_str = load_data(slots_path, args.date, sort_by="provider")
         out_prov = Path(args.out) if args.out else OUT_PROVIDER_PNG
-        fig_prov = build_figure(df_prov, date_str, xlim=args.xlim, title_suffix="by Provider")
+        fig_prov = build_figure(df_prov, date_str, xlim=args.xlim, title_suffix="by Provider", legend_loc=prov_legend)
         out_prov.parent.mkdir(parents=True, exist_ok=True)
         fig_prov.savefig(out_prov, dpi=300, bbox_inches="tight")
         plt.close(fig_prov)
@@ -231,7 +262,7 @@ def main():
     else:  # price
         df_price, date_str = load_data(slots_path, args.date, sort_by="price")
         out_price = Path(args.out) if args.out else OUT_PNG
-        fig_price = build_figure(df_price, date_str, xlim=args.xlim)
+        fig_price = build_figure(df_price, date_str, xlim=args.xlim, legend_loc=price_legend)
         out_price.parent.mkdir(parents=True, exist_ok=True)
         fig_price.savefig(out_price, dpi=300, bbox_inches="tight")
         plt.close(fig_price)

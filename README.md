@@ -42,28 +42,28 @@
 
 | No | プロバイダー | スロット名 (Slot) | 追跡モデル | 1M Input | 1M Output | 合計 |
 | :-: | :--- | :--- | :--- | :-: | :-: | :-: |
-| 1 | **OpenAI** | Astra | GPT-6 Astra | $10.00 | $50.00 | $60.00 |
-| 2 | | Sol | GPT-5.6 Sol | $4.00 | $20.00 | $24.00 |
-| 3 | | Terra | GPT-5.6 Terra | $2.00 | $12.00 | $14.00 |
-| 4 | | Luna | GPT-5.6 Luna | $0.20 | $1.20 | $1.40 |
-| 5 | **Anthropic** | Mythos | Claude Mythos 5.1 | $10.00 | $50.00 | $60.00 |
-| 6 | | Fable | Claude Fable 5.1 | $10.00 | $50.00 | $60.00 |
+| 1 | **OpenAI** | Luna | GPT-5.6 Luna | $0.20 | $1.20 | $1.40 |
+| 2 | | Terra | GPT-5.6 Terra | $2.00 | $12.00 | $14.00 |
+| 3 | | Sol | GPT-5.6 Sol | $4.00 | $20.00 | $24.00 |
+| 4 | | Astra | GPT-6 Astra | $10.00 | $50.00 | $60.00 |
+| 5 | **Anthropic** | Haiku | Claude Haiku 4.5 | $1.00 | $5.00 | $6.00 |
+| 6 | | Sonnet | Claude Sonnet 5 | $2.00 | $10.00 | $12.00 |
 | 7 | | Opus | Claude Opus 5 | $5.00 | $25.00 | $30.00 |
-| 8 | | Sonnet | Claude Sonnet 5 | $2.00 | $10.00 | $12.00 |
-| 9 | | Haiku | Claude Haiku 4.5 | $1.00 | $5.00 | $6.00 |
-| 10 | **Google** | Pro | Gemini 3.1 Pro Preview | $2.00 | $12.00 | $14.00 |
+| 8 | | Fable | Claude Fable 5.1 | $10.00 | $50.00 | $60.00 |
+| 9 | | Mythos | Claude Mythos 5.1 | $10.00 | $50.00 | $60.00 |
+| 10 | **Google** | Flash-Lite | Gemini 3.5 Flash-Lite | $0.30 | $2.50 | $2.80 |
 | 11 | | Flash | Gemini 3.8 Flash | $0.75 | $3.75 | $4.50 |
-| 12 | | Flash-Lite | Gemini 3.5 Flash-Lite | $0.30 | $2.50 | $2.80 |
+| 12 | | Pro | Gemini 3.1 Pro Preview | $2.00 | $12.00 | $14.00 |
 | 13 | **xAI** | Grok | Grok 4.6 | $2.00 | $6.00 | $8.00 |
-| 14 | **Meta** | Muse Spark | Muse Spark 1.3 | $1.25 | $4.25 | $5.50 |
-| 15 | | Contributor | Muse Spark 1.3 Contributor | $0.10 | $0.20 | $0.30 |
+| 14 | **Meta** | Contributor | Muse Spark 1.3 Contributor | $0.10 | $0.20 | $0.30 |
+| 15 | | Muse Spark | Muse Spark 1.3 | $1.25 | $4.25 | $5.50 |
 | 16 | **Moonshot AI** | Kimi | Kimi K3 | $3.00 | $15.00 | $18.00 |
-| 17 | **Z.ai** | GLM | GLM-5.3 | $1.40 | $4.40 | $5.80 |
-| 18 | | GLM-Flash | GLM-5.3-Flash | $0.15 | $0.50 | $0.65 |
-| 19 | **Alibaba** | Max | Qwen3.8-Max | $2.00 | $6.00 | $8.00 |
-| 20 | | Flash | Qwen3.8-Flash | $0.15 | $0.47 | $0.62 |
-| 21 | **DeepSeek** | Pro | DeepSeek-V4-Pro | $0.435 | $0.87 | $1.305 |
-| 22 | | Flash | DeepSeek-V4-Flash | $0.14 | $0.28 | $0.42 |
+| 17 | **Z.ai** | GLM-Flash | GLM-5.3-Flash | $0.15 | $0.50 | $0.65 |
+| 18 | | GLM | GLM-5.3 | $1.40 | $4.40 | $5.80 |
+| 19 | **Alibaba** | Flash | Qwen3.8-Flash | $0.15 | $0.47 | $0.62 |
+| 20 | | Max | Qwen3.8-Max | $2.00 | $6.00 | $8.00 |
+| 21 | **DeepSeek** | Flash | DeepSeek-V4-Flash | $0.14 | $0.28 | $0.42 |
+| 22 | | Pro | DeepSeek-V4-Pro | $0.435 | $0.87 | $1.305 |
 
 ---
 
