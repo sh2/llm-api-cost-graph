@@ -98,6 +98,18 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
   * ファストモード等の割増レート
   * 長文ティア（200k+ / 272k+ 等の割増）
 
+### ④ ブランドカラーの準拠ルール（Artificial Analysis 準拠）
+
+グラフや HTML ダッシュボードで使用する各プロバイダーのブランドカラーは、**Artificial Analysis（`https://artificialanalysis.ai/`）のグラフ配色に統一**します。
+
+* **参照先**: `https://artificialanalysis.ai/` のプロバイダー/モデル比較チャートで使われているカラーコード（Hex）
+* **定義先**:
+  * `src/graph.py` の `provider_colors_aa`
+  * `src/generate_html.py` の `PROVIDER_COLORS`
+* **新規プロバイダー追加時**:
+  1. `artificialanalysis.ai` 上で割り当てられているカラーコード（Hex）を最優先で採用・設定する。
+  2. 万が一 AA に未掲載のプロバイダーの場合は、公式ロゴ等のブランドカラーを暫定設定し、AA 掲載時に同期する。
+
 ---
 
 ## 4. データ更新とスロット切り替えプロトコル
