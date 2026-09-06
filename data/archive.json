@@ -1,0 +1,462 @@
+[
+  {
+    "No.": null,
+    "Model": "Muse Spark 1.2 Contributor",
+    "$ / 1M input tokens": 0.1,
+    "$ / 1M output tokens": 0.2,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Meta",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "DeepSeek-V4-Flash",
+    "$ / 1M input tokens": 0.14,
+    "$ / 1M output tokens": 0.28,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "DeepSeek",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 2.5 Flash-Lite",
+    "$ / 1M input tokens": 0.1,
+    "$ / 1M output tokens": 0.4,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-4o mini",
+    "$ / 1M input tokens": 0.15,
+    "$ / 1M output tokens": 0.6,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "DeepSeek-V4-Pro",
+    "$ / 1M input tokens": 0.435,
+    "$ / 1M output tokens": 0.87,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "DeepSeek",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.6 Luna",
+    "$ / 1M input tokens": 0.2,
+    "$ / 1M output tokens": 1.2,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.4 nano",
+    "$ / 1M input tokens": 0.2,
+    "$ / 1M output tokens": 1.25,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "MiniMax-M3",
+    "$ / 1M input tokens": 0.3,
+    "$ / 1M output tokens": 1.2,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "MiniMax",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 3.1 Flash-Lite",
+    "$ / 1M input tokens": 0.25,
+    "$ / 1M output tokens": 1.5,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-4.1 mini",
+    "$ / 1M input tokens": 0.4,
+    "$ / 1M output tokens": 1.6,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 2.5 Flash",
+    "$ / 1M input tokens": 0.3,
+    "$ / 1M output tokens": 2.5,
+    "Sum": null,
+    "Sort": 11.0,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 3.5 Flash-Lite",
+    "$ / 1M input tokens": 0.3,
+    "$ / 1M output tokens": 2.5,
+    "Sum": null,
+    "Sort": 12.0,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "MiniMax-M3 (512k+)",
+    "$ / 1M input tokens": 0.6,
+    "$ / 1M output tokens": 2.4,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "MiniMax",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Nova 2 Lite",
+    "$ / 1M input tokens": 0.36,
+    "$ / 1M output tokens": 3.01,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Amazon",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 3 Flash",
+    "$ / 1M input tokens": 0.5,
+    "$ / 1M output tokens": 3.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 3.6/3.7 Flash (~2026-12-31)",
+    "$ / 1M input tokens": 0.75,
+    "$ / 1M output tokens": 2.75,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.4 mini",
+    "$ / 1M input tokens": 0.75,
+    "$ / 1M output tokens": 4.5,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Muse Spark 1.2",
+    "$ / 1M input tokens": 1.25,
+    "$ / 1M output tokens": 4.25,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Meta",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GLM-5.2",
+    "$ / 1M input tokens": 1.4,
+    "$ / 1M output tokens": 4.4,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Z.ai",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Claude Haiku 4.5",
+    "$ / 1M input tokens": 1.0,
+    "$ / 1M output tokens": 5.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Anthropic",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Qwen3.8-Max",
+    "$ / 1M input tokens": 2.0,
+    "$ / 1M output tokens": 6.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Alibaba",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Grok 4.6",
+    "$ / 1M input tokens": 2.0,
+    "$ / 1M output tokens": 6.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "xAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-4.1",
+    "$ / 1M input tokens": 2.0,
+    "$ / 1M output tokens": 8.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 3.5 Flash",
+    "$ / 1M input tokens": 1.5,
+    "$ / 1M output tokens": 9.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.1",
+    "$ / 1M input tokens": 1.25,
+    "$ / 1M output tokens": 10.0,
+    "Sum": null,
+    "Sort": 11.0,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 2.5 Pro",
+    "$ / 1M input tokens": 1.25,
+    "$ / 1M output tokens": 10.0,
+    "Sum": null,
+    "Sort": 12.0,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Claude Sonnet 5 (~2026-08-31)",
+    "$ / 1M input tokens": 2.0,
+    "$ / 1M output tokens": 10.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Anthropic",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-4o",
+    "$ / 1M input tokens": 2.5,
+    "$ / 1M output tokens": 10.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.6 Terra",
+    "$ / 1M input tokens": 2.0,
+    "$ / 1M output tokens": 12.0,
+    "Sum": null,
+    "Sort": 11.0,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 3.1 Pro",
+    "$ / 1M input tokens": 2.0,
+    "$ / 1M output tokens": 12.0,
+    "Sum": null,
+    "Sort": 12.0,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Nova 2 Pro",
+    "$ / 1M input tokens": 1.51,
+    "$ / 1M output tokens": 12.5,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Amazon",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.2",
+    "$ / 1M input tokens": 1.75,
+    "$ / 1M output tokens": 14.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Grok 4.6 (200k+)",
+    "$ / 1M input tokens": 4.0,
+    "$ / 1M output tokens": 12.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "xAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.4",
+    "$ / 1M input tokens": 2.5,
+    "$ / 1M output tokens": 15.0,
+    "Sum": null,
+    "Sort": 11.0,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 2.5 Pro (200k+)",
+    "$ / 1M input tokens": 2.5,
+    "$ / 1M output tokens": 15.0,
+    "Sum": null,
+    "Sort": 12.0,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Claude Sonnet 4.5/4.6",
+    "$ / 1M input tokens": 3.0,
+    "$ / 1M output tokens": 15.0,
+    "Sum": null,
+    "Sort": 11.0,
+    "Provider": "Anthropic",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Kimi K3",
+    "$ / 1M input tokens": 3.0,
+    "$ / 1M output tokens": 15.0,
+    "Sum": null,
+    "Sort": 12.0,
+    "Provider": "Moonshot AI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Gemini 3.1 Pro (200k+)",
+    "$ / 1M input tokens": 4.0,
+    "$ / 1M output tokens": 18.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Google",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.4 (272k+)",
+    "$ / 1M input tokens": 5.0,
+    "$ / 1M output tokens": 22.5,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Claude Opus 4.5/4.6/4.7/4.8/5",
+    "$ / 1M input tokens": 5.0,
+    "$ / 1M output tokens": 25.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Anthropic",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.5/5.6 Sol",
+    "$ / 1M input tokens": 5.0,
+    "$ / 1M output tokens": 30.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.5 (272k+)",
+    "$ / 1M input tokens": 10.0,
+    "$ / 1M output tokens": 45.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "Claude Mythos 5/Fable 5",
+    "$ / 1M input tokens": 10.0,
+    "$ / 1M output tokens": 50.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "Anthropic",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.2 Pro",
+    "$ / 1M input tokens": 21.0,
+    "$ / 1M output tokens": 168.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.4 Pro/5.5 Pro",
+    "$ / 1M input tokens": 30.0,
+    "$ / 1M output tokens": 180.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  },
+  {
+    "No.": null,
+    "Model": "GPT-5.4 pro/5.5 Pro (272k+)",
+    "$ / 1M input tokens": 60.0,
+    "$ / 1M output tokens": 270.0,
+    "Sum": null,
+    "Sort": null,
+    "Provider": "OpenAI",
+    "Note": null
+  }
+]

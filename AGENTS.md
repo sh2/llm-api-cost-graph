@@ -1,0 +1,151 @@
+# AGENTS.md - LLM API コスト調査 & 管理プロトコル
+
+本リポジトリは、主要 LLM の API 価格（100万トークンあたりの Input / Output 単価）を調査・管理し、比較グラフ画像を生成するためのプロジェクトです（Qiita 記事連動）。
+
+AI エージェントが本プロジェクトで作業を行う際は、以下のルールとプロトコルを厳格に遵守してください。
+
+---
+
+## 1. 調査対象と除外ポリシー
+
+### 対象プロバイダー（9社）
+
+1. OpenAI
+2. Anthropic
+3. Google
+4. xAI
+5. Meta
+6. Moonshot AI
+7. Z.ai
+8. Alibaba
+9. DeepSeek
+
+### 除外対象
+
+* **Amazon Nova**、**MiniMax** は調査対象外。
+* **OpenAI の Pro モデル**（例: GPT-5.2 Pro, GPT-5.4 Pro/5.5 Pro 等の $100 超え高額モデル）はグラフの比較性を損なうため除外。
+* **長文ティア割増**（200k+ / 272k+ 超過時の割増レート）は除外（標準レートのみ採用）。
+
+---
+
+## 2. 固定スロット制（全 22 スロット）の定義
+
+モデル名で無制限に行を増やすのではなく、各プロバイダーに定義された**以下の 22 スロット（クラス枠）の最新モデルのみ**を追跡します。新世代モデルが登場した場合は、該当スロットの中身を置き換えます。
+
+| No | プロバイダー | スロット名 (Slot) | 説明 / 位置づけ | 現在の対象モデル (2026年9月基準) |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | **OpenAI** | `Astra` | 最上位・フロンティア | GPT-6 Astra |
+| 2 | | `Sol` | 上位・高性能 | GPT-5.6 Sol |
+| 3 | | `Terra` | 中位・バランス | GPT-5.6 Terra |
+| 4 | | `Luna` | 下位・超軽量最安 | GPT-5.6 Luna |
+| 5 | **Anthropic** | `Mythos` | 最上位・研究向け | Claude Mythos 5.1 |
+| 6 | | `Fable` | 上位・GAフラグシップ | Claude Fable 5.1 |
+| 7 | | `Opus` | 上位推論 | Claude Opus 5 |
+| 8 | | `Sonnet` | 主力実用型 | Claude Sonnet 5 |
+| 9 | | `Haiku` | 下位・高速軽量 | Claude Haiku 4.5 |
+| 10 | **Google** | `Pro` | 上位推論・長文 | Gemini 3.1 Pro Preview |
+| 11 | | `Flash` | 主力バランス型 | Gemini 3.8 Flash |
+| 12 | | `Flash-Lite` | 下位・超軽量 | Gemini 3.5 Flash-Lite |
+| 13 | **xAI** | `Grok` | 主力モデル (1スロット) | Grok 4.6 |
+| 14 | **Meta** | `Muse Spark` | 標準モデル | Muse Spark 1.3 |
+| 15 | | `Contributor` | Contributor版 (安価) | Muse Spark 1.3 Contributor |
+| 16 | **Moonshot AI** | `Kimi` | 主力モデル (1スロット) | Kimi K3 |
+| 17 | **Z.ai** | `GLM` | 主力無印 | GLM-5.3 |
+| 18 | | `GLM-Flash` | 下位・軽量 | GLM-5.3-Flash |
+| 19 | **Alibaba** | `Max` | 最上位 | Qwen3.8-Max |
+| 20 | | `Flash` | 下位・軽量 | Qwen3.8-Flash |
+| 21 | **DeepSeek** | `Pro` | 上位・推論/Coding | DeepSeek-V4-Pro |
+| 22 | | `Flash` | 下位・最安 | DeepSeek-V4-Flash |
+
+---
+
+## 3. 価格調査の標準プロトコル
+
+エージェントがモデルのコストを調査・確認する際は、以下の手順に従ってください。
+
+### ① 情報源の優先順位
+
+1. **各社公式 Pricing ページ（一次情報）**
+   * OpenAI: `https://openai.com/api/pricing/`
+   * Anthropic: `https://platform.claude.com/docs/en/about-claude/pricing`
+   * Google: `https://ai.google.dev/gemini-api/docs/pricing`
+   * xAI: `https://docs.x.ai/developers/models`
+   * Meta: `https://dev.meta.ai/docs/pricing-rate-limits`
+   * Kimi: `https://platform.kimi.ai/docs/pricing/chat`
+   * Z.ai: `https://docs.z.ai/guides/overview/pricing`
+   * Qwen: `https://www.qwencloud.com/models`
+   * DeepSeek: `https://api-docs.deepseek.com/quick_start/pricing/`
+2. **公式ブログ / リリースノート（発表直後の新モデル）**
+3. **LiteLLM DB（補助・ダブルチェック用）**
+
+### ② 調査クエリの標準パターン
+
+Web 検索ツールを使用する場合は、以下の形式でノイズを排除して検索してください：
+`"<モデル名>" ("pricing" OR "cost") ("1M tokens" OR "per million")`
+
+### ③ 単価の正規化（ノーマライズ）ルール
+
+* **単位**: すべて **1M (100万) tokens あたりの USD ($)** に統一する。
+  * 1 token 単価表記の場合: $\times 1,000,000$
+  * 1k (1,000) tokens 単価表記の場合: $\times 1,000$
+  * 中国系プロバイダー等で人民元と米ドルが併記されている場合: **米ドル (USD) 表記を採用**。
+* **採用するレート**:
+  * **標準（Standard / On-Demand）の Input / Output 単価**を採用。
+  * 期限付きプロモーション価格（例: 年末までの導入割引等）がある場合は、**現在有効な実効単価**を採用し、備考（Note）に記載。
+  * Thinking / Reasoning トークンは Output 単価と同額として扱う。
+* **除外するノイズ**:
+  * キャッシュ割引（Prompt Caching / Cache Read）
+  * バッチ・フレックス割引（Batch API / Flex）
+  * ファストモード等の割増レート
+  * 長文ティア（200k+ / 272k+ 等の割増）
+
+---
+
+## 4. データ更新とファイル管理ルール
+
+1. **正本データ（マスター）**: `data/slots.json`
+   * 全 22 スロットの最新モデル、Input/Output 単価、参照URL、備考を管理する単一のマスターデータです。
+2. **過去データのアーカイブ**: `data/archive.json`
+   * スロットのモデルを新世代に置き換える際は、古いモデル情報を `data/archive.json` へ日付付きで退避・記録してください。
+3. **成果物の一括生成（ビルド）**:
+   * `data/slots.json` 更新後は、必ずルート直下で以下を実行してください：
+
+     ```bash
+     .venv/bin/python build.py
+     ```
+
+   * これにより、以下の成果物が `dist/` に自動生成・同期されます：
+     * `dist/llm_cost.png`: 最新の比較棒グラフ画像（凡例右上、Pro除外）
+     * `dist/index.html`: ブラウザ確認用のインタラクティブHTMLダッシュボード（全カラムソート、フィルタ、検索、グラフ埋め込み）
+     * `dist/table.md`: Qiita 記事投稿用の Markdown 価格表（2枚: ①プロバイダ順、②合計価格昇順）
+4. **価格調査補助ツール**:
+   * 各社公式 Pricing ページを一括確認したい場合は、以下を実行してください：
+
+     ```bash
+     .venv/bin/python src/check_prices.py
+     ```
+
+---
+
+## 5. コード・ドキュメント品質管理 (Lint プロトコル)
+
+Python ソースコード (`.py`) および Markdown ファイル (`.md`) を作成・編集した際は、**必ずコミット・完了報告前に lint を通してください**。
+
+### ① Lint 一括実行
+
+ルート直下で以下を実行します：
+
+```bash
+.venv/bin/python lint.py
+```
+
+* **Python**: `ruff` による構文・スタイル・フォーマット検証、および `Pylance` (`pyright`) による静的型チェック
+* **Markdown**: `markdownlint-cli` による記法・空行・構造検証
+
+### ② 自動修復
+
+軽微なフォーマット崩れや行末空白などは `--fix` オプションで自動修復できます：
+
+```bash
+.venv/bin/python lint.py --fix
+```

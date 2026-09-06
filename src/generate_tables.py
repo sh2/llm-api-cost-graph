@@ -1,0 +1,138 @@
+"""Qiita貼り付け用 Markdown 価格表生成スクリプト (data/slots.json -> dist/table.md)."""
+
+import argparse
+import datetime
+import json
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+SLOTS_PATH = ROOT_DIR / "data" / "slots.json"
+OUT_TABLE = ROOT_DIR / "dist" / "table.md"
+
+PROVIDER_ORDER = [
+    "OpenAI",
+    "Anthropic",
+    "Google",
+    "xAI",
+    "Meta",
+    "Moonshot AI",
+    "Z.ai",
+    "Alibaba",
+    "DeepSeek",
+]
+
+
+def fmt_usd(val: float) -> str:
+    """USD金額を適切な桁数で整形 ($0.10, $0.435, $10.00 など)."""
+    s = f"{val:.4f}".rstrip("0").rstrip(".")
+    # 小数第2位までは最低限表示
+    parts = s.split(".")
+    if len(parts) == 1:
+        return f"${parts[0]}.00"
+    elif len(parts[1]) == 1:
+        return f"${parts[0]}.{parts[1]}0"
+    return f"${s}"
+
+
+def generate_markdown_tables(slots_data: list, date_str: str) -> str:
+    items = []
+    for s in slots_data:
+        inp = float(s.get("input_cost_per_1m", 0.0))
+        out = float(s.get("output_cost_per_1m", 0.0))
+        tot = round(inp + out, 4)
+        items.append(
+            {
+                "provider": s.get("provider", ""),
+                "slot": s.get("slot", ""),
+                "model": s.get("model", ""),
+                "input": inp,
+                "output": out,
+                "total": tot,
+                "url": s.get("reference_url", ""),
+                "note": s.get("note", ""),
+            }
+        )
+
+    # --- 1. プロバイダー＆モデル順の表 ---
+    # PROVIDER_ORDER の順、同一プロバイダー内は slots.json の出現順（維持）
+    def prov_sort_key(x):
+        prov = x["provider"]
+        idx = PROVIDER_ORDER.index(prov) if prov in PROVIDER_ORDER else 999
+        return idx
+
+    by_provider = sorted(items, key=prov_sort_key)
+
+    t1_lines = [
+        "### 1. プロバイダー＆モデル別 価格一覧表",
+        "",
+        "| No | プロバイダー | スロット | モデル名 | 1M Input | 1M Output | 合計 | 公式リンク | 備考 |",
+        "| :-: | :--- | :--- | :--- | -: | -: | -: | :-: | :--- |",
+    ]
+    for i, it in enumerate(by_provider, 1):
+        link_md = f"[公式]({it['url']})" if it["url"] else "-"
+        note_str = it["note"] if it["note"] else "-"
+        t1_lines.append(
+            f"| {i} | **{it['provider']}** | `{it['slot']}` | {it['model']} | "
+            f"{fmt_usd(it['input'])} | {fmt_usd(it['output'])} | **{fmt_usd(it['total'])}** | {link_md} | {note_str} |"
+        )
+
+    # --- 2. 価格が安い順（昇順）の表 ---
+    by_price = sorted(items, key=lambda x: (x["total"], x["model"]))
+
+    t2_lines = [
+        "### 2. 合計価格が安い順（昇順ランキング）",
+        "",
+        "| 順位 | モデル名 | プロバイダー | スロット | 1M Input | 1M Output | 合計 | 備考 |",
+        "| :-: | :--- | :--- | :--- | -: | -: | -: | :--- |",
+    ]
+    for i, it in enumerate(by_price, 1):
+        note_str = it["note"] if it["note"] else "-"
+        t2_lines.append(
+            f"| {i} | **{it['model']}** | {it['provider']} | `{it['slot']}` | "
+            f"{fmt_usd(it['input'])} | {fmt_usd(it['output'])} | **{fmt_usd(it['total'])}** | {note_str} |"
+        )
+
+    content = f"""<!--
+  Qiita 記事貼り付け用 Markdown 価格表
+  生成日: {date_str}
+  マスターデータ: data/slots.json (9社22スロット)
+-->
+
+## 📊 LLM API コスト比較表 ({date_str} 調査)
+
+{chr(10).join(t1_lines)}
+
+---
+
+{chr(10).join(t2_lines)}
+"""
+    return content
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate Qiita markdown tables from slots.json")
+    parser.add_argument("--slots", default=str(SLOTS_PATH), help="Path to slots.json")
+    parser.add_argument("--out", default=str(OUT_TABLE), help="Path to output table.md")
+    args = parser.parse_args()
+
+    with open(args.slots, encoding="utf-8") as f:
+        data = json.load(f)
+
+    if isinstance(data, dict) and "slots" in data and isinstance(data["slots"], list):
+        slots_list = data["slots"]
+    elif isinstance(data, list):
+        slots_list = data
+    else:
+        slots_list = []
+
+    date_str = datetime.date.today().isoformat()
+
+    md_content = generate_markdown_tables(slots_list, date_str)
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(md_content, encoding="utf-8")
+    print(f"saved Markdown table: {out_path}")
+
+
+if __name__ == "__main__":
+    main()

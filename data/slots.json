@@ -1,0 +1,203 @@
+{
+  "_comment": "9 Providers, 22 Slots master definition for LLM API cost tracking",
+  "slots": [
+    {
+      "provider": "OpenAI",
+      "slot": "Astra",
+      "model": "GPT-6 Astra",
+      "input_cost_per_1m": 10.0,
+      "output_cost_per_1m": 50.0,
+      "reference_url": "https://openai.com/api/pricing/",
+      "note": "2026-09 release"
+    },
+    {
+      "provider": "OpenAI",
+      "slot": "Sol",
+      "model": "GPT-5.6 Sol",
+      "input_cost_per_1m": 4.0,
+      "output_cost_per_1m": 20.0,
+      "reference_url": "https://openai.com/api/pricing/",
+      "note": "Promo rate through 2026-11"
+    },
+    {
+      "provider": "OpenAI",
+      "slot": "Terra",
+      "model": "GPT-5.6 Terra",
+      "input_cost_per_1m": 2.0,
+      "output_cost_per_1m": 12.0,
+      "reference_url": "https://openai.com/api/pricing/",
+      "note": ""
+    },
+    {
+      "provider": "OpenAI",
+      "slot": "Luna",
+      "model": "GPT-5.6 Luna",
+      "input_cost_per_1m": 0.2,
+      "output_cost_per_1m": 1.2,
+      "reference_url": "https://openai.com/api/pricing/",
+      "note": ""
+    },
+    {
+      "provider": "Anthropic",
+      "slot": "Mythos",
+      "model": "Claude Mythos 5.1",
+      "input_cost_per_1m": 10.0,
+      "output_cost_per_1m": 50.0,
+      "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": "Project Glasswing / Trusted access"
+    },
+    {
+      "provider": "Anthropic",
+      "slot": "Fable",
+      "model": "Claude Fable 5.1",
+      "input_cost_per_1m": 10.0,
+      "output_cost_per_1m": 50.0,
+      "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": "GA Flagship"
+    },
+    {
+      "provider": "Anthropic",
+      "slot": "Opus",
+      "model": "Claude Opus 5",
+      "input_cost_per_1m": 5.0,
+      "output_cost_per_1m": 25.0,
+      "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": ""
+    },
+    {
+      "provider": "Anthropic",
+      "slot": "Sonnet",
+      "model": "Claude Sonnet 5",
+      "input_cost_per_1m": 3.0,
+      "output_cost_per_1m": 15.0,
+      "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": ""
+    },
+    {
+      "provider": "Anthropic",
+      "slot": "Haiku",
+      "model": "Claude Haiku 4.5",
+      "input_cost_per_1m": 1.0,
+      "output_cost_per_1m": 5.0,
+      "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": ""
+    },
+    {
+      "provider": "Google",
+      "slot": "Pro",
+      "model": "Gemini 3.1 Pro Preview",
+      "input_cost_per_1m": 2.0,
+      "output_cost_per_1m": 12.0,
+      "reference_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": ""
+    },
+    {
+      "provider": "Google",
+      "slot": "Flash",
+      "model": "Gemini 3.8 Flash",
+      "input_cost_per_1m": 0.75,
+      "output_cost_per_1m": 3.75,
+      "reference_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Introductory rate (~2026-12-31)"
+    },
+    {
+      "provider": "Google",
+      "slot": "Flash-Lite",
+      "model": "Gemini 3.5 Flash-Lite",
+      "input_cost_per_1m": 0.3,
+      "output_cost_per_1m": 2.5,
+      "reference_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": ""
+    },
+    {
+      "provider": "xAI",
+      "slot": "Grok",
+      "model": "Grok 4.6",
+      "input_cost_per_1m": 2.0,
+      "output_cost_per_1m": 6.0,
+      "reference_url": "https://docs.x.ai/developers/models",
+      "note": ""
+    },
+    {
+      "provider": "Meta",
+      "slot": "Muse Spark",
+      "model": "Muse Spark 1.3",
+      "input_cost_per_1m": 1.25,
+      "output_cost_per_1m": 4.25,
+      "reference_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "note": ""
+    },
+    {
+      "provider": "Meta",
+      "slot": "Contributor",
+      "model": "Muse Spark 1.3 Contributor",
+      "input_cost_per_1m": 0.1,
+      "output_cost_per_1m": 0.2,
+      "reference_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "note": "Contributor pool rate"
+    },
+    {
+      "provider": "Moonshot AI",
+      "slot": "Kimi",
+      "model": "Kimi K3",
+      "input_cost_per_1m": 3.0,
+      "output_cost_per_1m": 15.0,
+      "reference_url": "https://platform.kimi.ai/docs/pricing/chat",
+      "note": ""
+    },
+    {
+      "provider": "Z.ai",
+      "slot": "GLM",
+      "model": "GLM-5.3",
+      "input_cost_per_1m": 1.4,
+      "output_cost_per_1m": 4.4,
+      "reference_url": "https://docs.z.ai/guides/overview/pricing",
+      "note": ""
+    },
+    {
+      "provider": "Z.ai",
+      "slot": "GLM-Flash",
+      "model": "GLM-5.3-Flash",
+      "input_cost_per_1m": 0.15,
+      "output_cost_per_1m": 0.5,
+      "reference_url": "https://docs.z.ai/guides/overview/pricing",
+      "note": "List price"
+    },
+    {
+      "provider": "Alibaba",
+      "slot": "Max",
+      "model": "Qwen3.8-Max",
+      "input_cost_per_1m": 2.0,
+      "output_cost_per_1m": 6.0,
+      "reference_url": "https://www.qwencloud.com/models",
+      "note": ""
+    },
+    {
+      "provider": "Alibaba",
+      "slot": "Flash",
+      "model": "Qwen3.8-Flash",
+      "input_cost_per_1m": 0.15,
+      "output_cost_per_1m": 0.45,
+      "reference_url": "https://www.qwencloud.com/models",
+      "note": ""
+    },
+    {
+      "provider": "DeepSeek",
+      "slot": "Pro",
+      "model": "DeepSeek-V4-Pro",
+      "input_cost_per_1m": 0.435,
+      "output_cost_per_1m": 0.87,
+      "reference_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "note": ""
+    },
+    {
+      "provider": "DeepSeek",
+      "slot": "Flash",
+      "model": "DeepSeek-V4-Flash",
+      "input_cost_per_1m": 0.14,
+      "output_cost_per_1m": 0.28,
+      "reference_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "note": ""
+    }
+  ]
+}
