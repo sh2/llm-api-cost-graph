@@ -1,5 +1,27 @@
 [
   {
+    "provider": "DeepSeek",
+    "slot": "Pro",
+    "model": "DeepSeek-V4-Pro",
+    "input_cost_per_1m": 0.435,
+    "cache_read_cost_per_1m": null,
+    "output_cost_per_1m": 0.87,
+    "reference_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "note": "Pre-August 2026 rate",
+    "archived_date": "2026-09-06"
+  },
+  {
+    "provider": "DeepSeek",
+    "slot": "Flash",
+    "model": "DeepSeek-V4-Flash",
+    "input_cost_per_1m": 0.14,
+    "cache_read_cost_per_1m": null,
+    "output_cost_per_1m": 0.28,
+    "reference_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "note": "Pre-August 2026 rate",
+    "archived_date": "2026-09-06"
+  },
+  {
     "provider": "Alibaba",
     "slot": "Flash",
     "model": "Qwen3.8-Flash",

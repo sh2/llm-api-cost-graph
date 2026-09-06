@@ -22,6 +22,12 @@ def parse_args():
     parser.add_argument("--slot", required=True, help="Slot name (e.g., Flash, Astra, Pro, Haiku)")
     parser.add_argument("--model", required=True, help="New model name (e.g., Gemini 3.9 Flash)")
     parser.add_argument("--input", required=True, type=float, help="Input cost per 1M tokens ($)")
+    parser.add_argument(
+        "--cache-read",
+        default=None,
+        type=float,
+        help="Cache read cost per 1M tokens ($) (default: keep existing or None)",
+    )
     parser.add_argument("--output", required=True, type=float, help="Output cost per 1M tokens ($)")
     parser.add_argument("--ref", default=None, help="Reference URL (default: keep existing reference URL)")
     parser.add_argument("--note", default="", help="Note for the slot (e.g., Promo rate through 2026-12)")
@@ -82,6 +88,7 @@ def main():
         "slot": old_slot.get("slot"),
         "model": old_slot.get("model"),
         "input_cost_per_1m": old_slot.get("input_cost_per_1m"),
+        "cache_read_cost_per_1m": old_slot.get("cache_read_cost_per_1m"),
         "output_cost_per_1m": old_slot.get("output_cost_per_1m"),
         "reference_url": old_slot.get("reference_url"),
         "note": old_slot.get("note", ""),
@@ -94,11 +101,13 @@ def main():
 
     # 4. slots.json のスロットを新モデル情報で更新
     ref_url = args.ref if args.ref is not None else old_slot.get("reference_url", "")
+    cache_read = float(args.cache_read) if args.cache_read is not None else old_slot.get("cache_read_cost_per_1m")
     new_slot = {
         "provider": old_slot.get("provider"),  # 正式なプロバイダ表記を維持
         "slot": old_slot.get("slot"),  # 正式なスロット表記を維持
         "model": args.model.strip(),
         "input_cost_per_1m": float(args.input),
+        "cache_read_cost_per_1m": cache_read,
         "output_cost_per_1m": float(args.output),
         "reference_url": ref_url,
         "note": args.note.strip(),
@@ -108,6 +117,8 @@ def main():
     print(f"✓ Updated slot in {SLOTS_PATH}:")
     print(f"    Model: {new_slot['model']}")
     print(f"    Input: ${new_slot['input_cost_per_1m']:.4f} / 1M tokens")
+    if new_slot["cache_read_cost_per_1m"] is not None:
+        print(f"    Cache Read: ${new_slot['cache_read_cost_per_1m']:.4f} / 1M tokens")
     print(f"    Output: ${new_slot['output_cost_per_1m']:.4f} / 1M tokens")
     print(f"    Reference: {new_slot['reference_url']}")
     if new_slot["note"]:

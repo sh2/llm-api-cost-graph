@@ -1,6 +1,6 @@
 # AGENTS.md - LLM API コスト調査 & 管理プロトコル
 
-本リポジトリは、主要 LLM の API 価格（100万トークンあたりの Input / Output 単価）を調査・管理し、比較グラフ画像を生成するためのプロジェクトです（Qiita 記事連動）。
+本リポジトリは、主要 LLM の API 価格（100万トークンあたりの Input / Cache Read / Output 単価）を調査・管理し、標準比較グラフおよびコーディングエージェント想定実効コスト比較グラフ・HTMLダッシュボード・Qiita用テーブルを生成するためのプロジェクトです。
 
 AI エージェントが本プロジェクトで作業を行う際は、以下のルールとプロトコルを厳格に遵守してください。
 
@@ -24,6 +24,7 @@ AI エージェントが本プロジェクトで作業を行う際は、以下�
 
 * **OpenAI の Pro モデル**（例: GPT-5.2 Pro, GPT-5.4 Pro/5.5 Pro 等の $100 超え高額モデル）はグラフの比較性を損なうため除外。
 * **長文ティア割増**（200k+ / 272k+ 超過時の割増レート）は除外（標準レートのみ採用）。
+* **キャッシュ書き込み・ストレージ料金**（Cache Write / Cache Creation / Storage fee）はエージェントループにおいて Cache Read が支配的（95%以上）であるため除外（Cache Read 単価のみ採用）。
 
 ---
 
@@ -31,30 +32,30 @@ AI エージェントが本プロジェクトで作業を行う際は、以下�
 
 モデル名で無制限に行を増やすのではなく、各プロバイダーに定義された**以下の 22 スロット（クラス枠）の最新モデルのみ**を追跡します。新世代モデルが登場した場合は、該当スロットの中身を置き換えます。
 
-| No | プロバイダー | スロット名 (Slot) | 説明 / 位置づけ | 現在の対象モデル (2026年9月基準) |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | **OpenAI** | `Luna` | 下位・超軽量最安 | GPT-5.6 Luna |
-| 2 | | `Terra` | 中位・バランス | GPT-5.6 Terra |
-| 3 | | `Sol` | 上位・高性能 | GPT-5.6 Sol |
-| 4 | | `Astra` | 最上位・フロンティア | GPT-6 Astra |
-| 5 | **Anthropic** | `Haiku` | 下位・高速軽量 | Claude Haiku 4.5 |
-| 6 | | `Sonnet` | 主力実用型 | Claude Sonnet 5 |
-| 7 | | `Opus` | 上位推論 | Claude Opus 5 |
-| 8 | | `Fable` | 上位・GAフラグシップ | Claude Fable 5.1 |
-| 9 | | `Mythos` | 最上位・研究向け | Claude Mythos 5.1 |
-| 10 | **Google** | `Flash-Lite` | 下位・超軽量 | Gemini 3.5 Flash-Lite |
-| 11 | | `Flash` | 主力バランス型 | Gemini 3.8 Flash |
-| 12 | | `Pro` | 上位推論・長文 | Gemini 3.1 Pro Preview |
-| 13 | **xAI** | `Grok` | 主力モデル (1スロット) | Grok 4.6 |
-| 14 | **Meta** | `Contributor` | Contributor版 (安価) | Muse Spark 1.3 Contributor |
-| 15 | | `Muse Spark` | 標準モデル | Muse Spark 1.3 |
-| 16 | **Moonshot AI** | `Kimi` | 主力モデル (1スロット) | Kimi K3 |
-| 17 | **Z.ai** | `GLM-Flash` | 下位・軽量 | GLM-5.3-Flash |
-| 18 | | `GLM` | 主力無印 | GLM-5.3 |
-| 19 | **Alibaba** | `Flash` | 下位・軽量 | Qwen3.8-Flash |
-| 20 | | `Max` | 最上位 | Qwen3.8-Max |
-| 21 | **DeepSeek** | `Flash` | 下位・最安 | DeepSeek-V4-Flash |
-| 22 | | `Pro` | 上位・推論/Coding | DeepSeek-V4-Pro |
+| No | プロバイダー | スロット名 (Slot) | 説明 / 位置づけ | 現在の対象モデル (2026年9月基準) | 1M Input | 1M Cache | 1M Output |
+| :-: | :--- | :--- | :--- | :--- | :-: | :-: | :-: |
+| 1 | **OpenAI** | `Luna` | 下位・超軽量最安 | GPT-5.6 Luna | $0.20 | $0.02 | $1.20 |
+| 2 | | `Terra` | 中位・バランス | GPT-5.6 Terra | $2.00 | $0.20 | $12.00 |
+| 3 | | `Sol` | 上位・高性能 | GPT-5.6 Sol | $4.00 | $0.40 | $20.00 |
+| 4 | | `Astra` | 最上位・フロンティア | GPT-6 Astra | $10.00 | $1.00 | $50.00 |
+| 5 | **Anthropic** | `Haiku` | 下位・高速軽量 | Claude Haiku 4.5 | $1.00 | $0.10 | $5.00 |
+| 6 | | `Sonnet` | 主力実用型 | Claude Sonnet 5 | $2.00 | $0.20 | $10.00 |
+| 7 | | `Opus` | 上位推論 | Claude Opus 5 | $5.00 | $0.50 | $25.00 |
+| 8 | | `Fable` | 上位・GAフラグシップ | Claude Fable 5.1 | $10.00 | $0.25 | $50.00 |
+| 9 | | `Mythos` | 最上位・研究向け | Claude Mythos 5.1 | $10.00 | $0.25 | $50.00 |
+| 10 | **Google** | `Flash-Lite` | 下位・超軽量 | Gemini 3.5 Flash-Lite | $0.30 | $0.03 | $2.50 |
+| 11 | | `Flash` | 主力バランス型 | Gemini 3.8 Flash | $0.75 | $0.075 | $3.75 |
+| 12 | | `Pro` | 上位推論・長文 | Gemini 3.1 Pro Preview | $2.00 | $0.20 | $12.00 |
+| 13 | **xAI** | `Grok` | 主力モデル (1スロット) | Grok 4.6 | $2.00 | $0.50 | $6.00 |
+| 14 | **Meta** | `Contributor` | Contributor版 (安価) | Muse Spark 1.3 Contributor | $0.10 | $0.002 | $0.20 |
+| 15 | | `Muse Spark` | 標準モデル | Muse Spark 1.3 | $1.25 | $0.15 | $4.25 |
+| 16 | **Moonshot AI** | `Kimi` | 主力モデル (1スロット) | Kimi K3 | $3.00 | $0.30 | $15.00 |
+| 17 | **Z.ai** | `GLM-Flash` | 下位・軽量 | GLM-5.3-Flash | $0.15 | $0.03 | $0.50 |
+| 18 | | `GLM` | 主力無印 | GLM-5.3 | $1.40 | $0.26 | $4.40 |
+| 19 | **Alibaba** | `Flash` | 下位・軽量 | Qwen3.8-Flash | $0.15 | $0.016 | $0.47 |
+| 20 | | `Max` | 最上位 | Qwen3.8-Max | $2.00 | $0.25 | $6.00 |
+| 21 | **DeepSeek** | `Flash` | 下位・最安 (Off-peak) | DeepSeek-V4-Flash | $0.22 | $0.007 | $0.66 |
+| 22 | | `Pro` | 上位・推論 (Off-peak) | DeepSeek-V4-Pro | $0.66 | $0.022 | $1.98 |
 
 ---
 
@@ -90,15 +91,28 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
   * 中国系プロバイダー等で人民元と米ドルが併記されている場合: **米ドル (USD) 表記を採用**。
 * **採用するレート**:
   * **標準（Standard / On-Demand）の Input / Output 単価**を採用。
+  * **キャッシュ読み込み単価（Prompt Cache Read）**：キャッシュヒット時の 1M tokens 単価（USD）を採用。未対応のプロバイダーは通常 Input 単価と同額（割引なし）として扱う。
   * 期限付きプロモーション価格（例: 年末までの導入割引等）がある場合は、**現在有効な実効単価**を採用し、備考（Note）に記載。
   * Thinking / Reasoning トークンは Output 単価と同額として扱う。
 * **除外するノイズ**:
-  * キャッシュ割引（Prompt Caching / Cache Read）
+  * キャッシュ書き込み（Cache Write / Cache Creation）およびストレージ料金（エージェントループでは Cache Read が 95% 以上を占めるため）
   * バッチ・フレックス割引（Batch API / Flex）
   * ファストモード等の割増レート
   * 長文ティア（200k+ / 272k+ 等の割増）
 
-### ④ ブランドカラーの準拠ルール（Artificial Analysis 準拠）
+### ④ コーディングエージェント標準シナリオ（案C）
+
+コーディングエージェント（Cline, Cursor, Claude Code, Windsurf 等）の典型的タスクにおける実効コストを以下の正規化基準で算出します：
+
+* **基準パラメータ**:
+  * **総入力 ($T_{\text{in}}$)**: **1,000,000 tokens** (1M tokens, 約15ターンのタスクに相当)
+    * **キャッシュヒット入力**: **990,000 tokens** (ヒット率 99.0%)
+    * **新規入力（キャッシュミス）**: **10,000 tokens** (ミス率 1.0%)
+  * **総出力 ($T_{\text{out}}$)**: **3,500 tokens** (入力の 0.35%)
+* **算出式**:
+  $$\text{Agent Task Cost} = 0.99 \times P_{\text{cache\_read}} + 0.01 \times P_{\text{input}} + 0.0035 \times P_{\text{output}}$$
+
+### ⑤ ブランドカラーの準拠ルール（Artificial Analysis 準拠）
 
 グラフや HTML ダッシュボードで使用する各プロバイダーのブランドカラーは、**Artificial Analysis（`https://artificialanalysis.ai/`）のグラフ配色に統一**します。
 
@@ -119,13 +133,13 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
 ### 【スロット更新時の必須実行フロー（6ステップ）】
 
 1. **ステップ 1: パラメータの確認と正規化**
-   * プロバイダー名、スロット名（22スロット中の対象）、新モデル名、Input単価、Output単価（単位: 1M tokens USD）、公式URL、備考を確認。
+   * プロバイダー名、スロット名（22スロット中の対象）、新モデル名、Input単価、Cache Read単価、Output単価（単位: 1M tokens USD）、公式URL、備考を確認。
 2. **ステップ 2: スロット更新 & 旧モデル自動アーカイブの実行**
    * 補助ツール `src/update_slot.py` を実行します。
    * これにより、**現行の旧モデル情報が `data/archive.json` に退避日（`archived_date`）付きで自動保存**され、`data/slots.json` が安全に更新されます。
 
      ```bash
-     .venv/bin/python src/update_slot.py --provider <Provider> --slot <Slot> --model "<Model>" --input <InPrice> --output <OutPrice> [--ref "<URL>"] [--note "<Note>"]
+     .venv/bin/python src/update_slot.py --provider <Provider> --slot <Slot> --model "<Model>" --input <InPrice> [--cache-read <CachePrice>] --output <OutPrice> [--ref "<URL>"] [--note "<Note>"]
      ```
 
 3. **ステップ 3: ドキュメントの同期**
@@ -137,7 +151,7 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
      .venv/bin/python build.py
      ```
 
-   * これにより、`dist/llm_cost_by_price.png`、`dist/llm_cost_by_provider.png`、`dist/index.html`、`dist/table.md` が一括再生成されます。
+   * これにより、`dist/llm_cost_by_price.png`、`dist/llm_cost_by_provider.png`、`dist/llm_cost_agent_by_price.png`、`dist/index.html`、`dist/table.md` が一括再生成されます。
 5. **ステップ 5: コード & ドキュメントの品質検証 (Lint)**
    * 以下を実行し、Ruff、Pylance 型チェック、markdownlint がすべて PASS することを確認します：
 

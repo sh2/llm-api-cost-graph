@@ -3,8 +3,9 @@
 data/slots.json をマスターとして、以下の成果物を一括生成します:
 1. dist/llm_cost_by_price.png (比較グラフ: 価格順)
 2. dist/llm_cost_by_provider.png (比較グラフ: プロバイダー順)
-3. dist/index.html (インタラクティブHTMLダッシュボード)
-4. dist/table.md (Qiita貼り付け用Markdownテーブル)
+3. dist/llm_cost_agent_by_price.png (比較グラフ: コーディングエージェント実効コスト順)
+4. dist/index.html (インタラクティブHTMLダッシュボード)
+5. dist/table.md (Qiita貼り付け用Markdownテーブル)
 """
 
 import subprocess
@@ -48,6 +49,7 @@ def main():
     print(f"Outputs generated in: {DIST_DIR}/")
     print("  - dist/llm_cost_by_price.png (by price)")
     print("  - dist/llm_cost_by_provider.png (by provider)")
+    print("  - dist/llm_cost_agent_by_price.png (coding agent)")
     print("  - dist/index.html")
     print("  - dist/table.md")
     print("==========================================")

@@ -1,6 +1,6 @@
 # LLM API コスト可視化 & 調査管理ツール (22スロット体制)
 
-主要 9 社の各クラス（上位・中位・下位）の最新モデル（計 22 スロット）の API 価格（100万 tokens あたりの Input / Output）を JSON で一元管理し、**比較グラフ（PNG）**、**インタラクティブHTMLダッシュボード**、**Qiita投稿用Markdownテーブル**を自動生成するツールです。
+主要 9 社の各クラス（上位・中位・下位）の最新モデル（計 22 スロット）の API 価格（100万 tokens あたりの Input / Cache Read / Output）を JSON で一元管理し、**標準比較グラフ（PNG）**、**コーディングエージェント実効コストグラフ**、**インタラクティブHTMLダッシュボード（リアルタイム試算シミュレーター付き）**、**Qiita投稿用Markdownテーブル**を自動生成するツールです。
 
 * **ブランドカラー**: 比較の直感性を高めるため、各社のカラーは [Artificial Analysis](https://artificialanalysis.ai/) のグラフ配色に統一しています。
 * **運用体制**: 人間はターミナル操作を一切行わず、AI への自然言語指示と成果物の活用のみで完結します。
@@ -15,16 +15,17 @@
 │   ├── slots.json             # 【マスターデータ】全22スロットの定義・最新価格
 │   └── archive.json           # 過去世代モデルの価格履歴アーカイブ
 ├── src/                       # 生成スクリプト群
-│   ├── graph.py               # グラフ画像生成 (dist/llm_cost_by_price.png, dist/llm_cost_by_provider.png)
+│   ├── graph.py               # グラフ画像生成 (dist/llm_cost_by_price.png, llm_cost_by_provider.png, llm_cost_agent_by_price.png)
 │   ├── generate_html.py       # HTMLダッシュボード生成 (dist/index.html)
 │   ├── generate_tables.py     # Qiita用Markdownテーブル生成 (dist/table.md)
 │   ├── check_prices.py        # 各社公式PricingページURL＆スロット確認ツール
 │   └── update_slot.py         # スロット更新＆旧モデル自動アーカイブツール
 ├── dist/                      # 【ビルド生成物 (git除外)】
-│   ├── llm_cost_by_price.png  # コスト比較グラフ（価格順）
+│   ├── llm_cost_by_price.png  # コスト比較グラフ（標準価格順）
 │   ├── llm_cost_by_provider.png # コスト比較グラフ（プロバイダー順）
-│   ├── index.html             # インタラクティブHTMLダッシュボード（閲覧用）
-│   └── table.md               # Qiita貼り付け用Markdownテーブル（2枚）
+│   ├── llm_cost_agent_by_price.png # コスト比較グラフ（コーディングエージェント実効コスト順）
+│   ├── index.html             # インタラクティブHTMLダッシュボード（シミュレーター付き）
+│   └── table.md               # Qiita貼り付け用Markdownテーブル（3枚）
 ├── build.py                   # 全成果物の一括ビルドスクリプト
 ├── lint.py                    # Python & Markdown の Lint/Format/Type 一括チェック
 ├── pyproject.toml             # Ruff & Pylance (Pyright) 設定
@@ -40,30 +41,32 @@
 
 各プロバイダーに定義された**以下の 22 スロットの最新モデルのみ**を固定追跡します。
 
-| No | プロバイダー | スロット名 (Slot) | 追跡モデル | 1M Input | 1M Output | 合計 |
-| :-: | :--- | :--- | :--- | :-: | :-: | :-: |
-| 1 | **OpenAI** | Luna | GPT-5.6 Luna | $0.20 | $1.20 | $1.40 |
-| 2 | | Terra | GPT-5.6 Terra | $2.00 | $12.00 | $14.00 |
-| 3 | | Sol | GPT-5.6 Sol | $4.00 | $20.00 | $24.00 |
-| 4 | | Astra | GPT-6 Astra | $10.00 | $50.00 | $60.00 |
-| 5 | **Anthropic** | Haiku | Claude Haiku 4.5 | $1.00 | $5.00 | $6.00 |
-| 6 | | Sonnet | Claude Sonnet 5 | $2.00 | $10.00 | $12.00 |
-| 7 | | Opus | Claude Opus 5 | $5.00 | $25.00 | $30.00 |
-| 8 | | Fable | Claude Fable 5.1 | $10.00 | $50.00 | $60.00 |
-| 9 | | Mythos | Claude Mythos 5.1 | $10.00 | $50.00 | $60.00 |
-| 10 | **Google** | Flash-Lite | Gemini 3.5 Flash-Lite | $0.30 | $2.50 | $2.80 |
-| 11 | | Flash | Gemini 3.8 Flash | $0.75 | $3.75 | $4.50 |
-| 12 | | Pro | Gemini 3.1 Pro Preview | $2.00 | $12.00 | $14.00 |
-| 13 | **xAI** | Grok | Grok 4.6 | $2.00 | $6.00 | $8.00 |
-| 14 | **Meta** | Contributor | Muse Spark 1.3 Contributor | $0.10 | $0.20 | $0.30 |
-| 15 | | Muse Spark | Muse Spark 1.3 | $1.25 | $4.25 | $5.50 |
-| 16 | **Moonshot AI** | Kimi | Kimi K3 | $3.00 | $15.00 | $18.00 |
-| 17 | **Z.ai** | GLM-Flash | GLM-5.3-Flash | $0.15 | $0.50 | $0.65 |
-| 18 | | GLM | GLM-5.3 | $1.40 | $4.40 | $5.80 |
-| 19 | **Alibaba** | Flash | Qwen3.8-Flash | $0.15 | $0.47 | $0.62 |
-| 20 | | Max | Qwen3.8-Max | $2.00 | $6.00 | $8.00 |
-| 21 | **DeepSeek** | Flash | DeepSeek-V4-Flash | $0.14 | $0.28 | $0.42 |
-| 22 | | Pro | DeepSeek-V4-Pro | $0.435 | $0.87 | $1.305 |
+| No | プロバイダー | スロット名 (Slot) | 追跡モデル | 1M Input | 1M Cache | 1M Output | 標準合計 | Agent Cost ※ |
+| :-: | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: |
+| 1 | **OpenAI** | Luna | GPT-5.6 Luna | $0.20 | $0.02 | $1.20 | $1.40 | $0.0260 |
+| 2 | | Terra | GPT-5.6 Terra | $2.00 | $0.20 | $12.00 | $14.00 | $0.2600 |
+| 3 | | Sol | GPT-5.6 Sol | $4.00 | $0.40 | $20.00 | $24.00 | $0.5060 |
+| 4 | | Astra | GPT-6 Astra | $10.00 | $1.00 | $50.00 | $60.00 | $1.2650 |
+| 5 | **Anthropic** | Haiku | Claude Haiku 4.5 | $1.00 | $0.10 | $5.00 | $6.00 | $0.1265 |
+| 6 | | Sonnet | Claude Sonnet 5 | $2.00 | $0.20 | $10.00 | $12.00 | $0.2530 |
+| 7 | | Opus | Claude Opus 5 | $5.00 | $0.50 | $25.00 | $30.00 | $0.6325 |
+| 8 | | Fable | Claude Fable 5.1 | $10.00 | $0.25 | $50.00 | $60.00 | $0.5225 |
+| 9 | | Mythos | Claude Mythos 5.1 | $10.00 | $0.25 | $50.00 | $60.00 | $0.5225 |
+| 10 | **Google** | Flash-Lite | Gemini 3.5 Flash-Lite | $0.30 | $0.03 | $2.50 | $2.80 | $0.0415 |
+| 11 | | Flash | Gemini 3.8 Flash | $0.75 | $0.075 | $3.75 | $4.50 | $0.0949 |
+| 12 | | Pro | Gemini 3.1 Pro Preview | $2.00 | $0.20 | $12.00 | $14.00 | $0.2600 |
+| 13 | **xAI** | Grok | Grok 4.6 | $2.00 | $0.50 | $6.00 | $8.00 | $0.5360 |
+| 14 | **Meta** | Contributor | Muse Spark 1.3 Contributor | $0.10 | $0.002 | $0.20 | $0.30 | $0.0037 |
+| 15 | | Muse Spark | Muse Spark 1.3 | $1.25 | $0.15 | $4.25 | $5.50 | $0.1759 |
+| 16 | **Moonshot AI** | Kimi | Kimi K3 | $3.00 | $0.30 | $15.00 | $18.00 | $0.3795 |
+| 17 | **Z.ai** | GLM-Flash | GLM-5.3-Flash | $0.15 | $0.03 | $0.50 | $0.65 | $0.0330 |
+| 18 | | GLM | GLM-5.3 | $1.40 | $0.26 | $4.40 | $5.80 | $0.2868 |
+| 19 | **Alibaba** | Flash | Qwen3.8-Flash | $0.15 | $0.016 | $0.47 | $0.62 | $0.0190 |
+| 20 | | Max | Qwen3.8-Max | $2.00 | $0.25 | $6.00 | $8.00 | $0.2885 |
+| 21 | **DeepSeek** | Flash | DeepSeek-V4-Flash | $0.22 | $0.007 | $0.66 | $0.88 | $0.0114 |
+| 22 | | Pro | DeepSeek-V4-Pro | $0.66 | $0.022 | $1.98 | $2.64 | $0.0353 |
+
+*※ Agent Cost: 標準シナリオ（入力 1M トークン［キャッシュヒット 99.0% / 新規入力 1.0%］＋ 出力 3,500 トークン）における想定実行コスト。*
 
 ---
 

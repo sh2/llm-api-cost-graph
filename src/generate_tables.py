@@ -38,23 +38,27 @@ def generate_markdown_tables(slots_data: list, date_str: str) -> str:
     items = []
     for s in slots_data:
         inp = float(s.get("input_cost_per_1m", 0.0))
+        cache_val = s.get("cache_read_cost_per_1m")
+        cache = float(cache_val) if cache_val is not None else inp
         out = float(s.get("output_cost_per_1m", 0.0))
         tot = round(inp + out, 4)
+        agent_cost = round(0.99 * cache + 0.01 * inp + 0.0035 * out, 4)
         items.append(
             {
                 "provider": s.get("provider", ""),
                 "slot": s.get("slot", ""),
                 "model": s.get("model", ""),
                 "input": inp,
+                "cache": cache,
                 "output": out,
                 "total": tot,
+                "agent_cost": agent_cost,
                 "url": s.get("reference_url", ""),
                 "note": s.get("note", ""),
             }
         )
 
     # --- 1. プロバイダー＆モデル順の表 ---
-    # PROVIDER_ORDER の順、同一プロバイダー内は slots.json の出現順（維持）
     def prov_sort_key(x):
         prov = x["provider"]
         idx = PROVIDER_ORDER.index(prov) if prov in PROVIDER_ORDER else 999
@@ -85,14 +89,14 @@ def generate_markdown_tables(slots_data: list, date_str: str) -> str:
         for idx, n in enumerate(t1_notes, 1):
             t1_lines.append(f"* ※{idx}: {n}")
 
-    # --- 2. 価格が安い順（昇順）の表 ---
+    # --- 2. 標準価格が安い順（昇順）の表 ---
     by_price = sorted(items, key=lambda x: (x["total"], x["model"]))
 
     t2_lines = [
-        "### 2. Price Ranking (Ascending Order by Total Cost)",
+        "### 2. Standard Price Ranking (Ascending Order by Input + Output)",
         "",
-        "| Rank | Model | Provider | 1M Input | 1M Output |",
-        "| :-: | :--- | :--- | -: | -: |",
+        "| Rank | Model | 1M Input | 1M Output | Total (1M In+Out) |",
+        "| :-: | :--- | -: | -: | -: |",
     ]
     t2_notes: list[str] = []
     for i, it in enumerate(by_price, 1):
@@ -103,13 +107,42 @@ def generate_markdown_tables(slots_data: list, date_str: str) -> str:
         else:
             mark = ""
         t2_lines.append(
-            f"| {i} | **{it['model']}**{mark} | {it['provider']} | {fmt_usd(it['input'])} | {fmt_usd(it['output'])} |"
+            f"| {i} | **{it['model']}**{mark} | {fmt_usd(it['input'])} | {fmt_usd(it['output'])} | {fmt_usd(it['total'])} |"
         )
 
     if t2_notes:
         t2_lines.append("")
         for idx, n in enumerate(t2_notes, 1):
             t2_lines.append(f"* ※{idx}: {n}")
+
+    # --- 3. コーディングエージェント実効コスト順（昇順）の表 ---
+    by_agent = sorted(items, key=lambda x: (x["agent_cost"], x["model"]))
+
+    t3_lines = [
+        "### 3. Coding Agent Task Cost Ranking (Ascending Order)",
+        "",
+        "> **シナリオ基準:** 入力 1M tokens (キャッシュヒット 99.0% / 新規入力 1.0%) ＋ 出力 3,500 tokens (対入力 0.35%)",
+        "> 計算式: $\\text{Agent Cost} = 0.99 \\times P_{\\text{cache}} + 0.01 \\times P_{\\text{input}} + 0.0035 \\times P_{\\text{output}}$",
+        "",
+        "| Rank | Model | 1M Cache | 1M Input | 1M Output | Agent Task Cost |",
+        "| :-: | :--- | -: | -: | -: | -: |",
+    ]
+    t3_notes: list[str] = []
+    for i, it in enumerate(by_agent, 1):
+        note_str = it["note"].strip()
+        if note_str:
+            t3_notes.append(note_str)
+            mark = f" ※{len(t3_notes)}"
+        else:
+            mark = ""
+        t3_lines.append(
+            f"| {i} | **{it['model']}**{mark} | {fmt_usd(it['cache'])} | {fmt_usd(it['input'])} | {fmt_usd(it['output'])} | **{fmt_usd(it['agent_cost'])}** |"
+        )
+
+    if t3_notes:
+        t3_lines.append("")
+        for idx, n in enumerate(t3_notes, 1):
+            t3_lines.append(f"* ※{idx}: {n}")
 
     content = f"""<!--
   LLM API Cost Comparison Markdown Tables
@@ -124,6 +157,10 @@ def generate_markdown_tables(slots_data: list, date_str: str) -> str:
 ---
 
 {chr(10).join(t2_lines)}
+
+---
+
+{chr(10).join(t3_lines)}
 """
     return content
 
