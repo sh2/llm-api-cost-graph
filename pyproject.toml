@@ -1,6 +1,6 @@
 [tool.ruff]
 line-length = 120
-target-version = "py311"
+target-version = "py314"
 exclude = [
     ".venv",
     "data/legacy",
@@ -26,6 +26,13 @@ indent-style = "space"
 venvPath = "."
 venv = ".venv"
 include = ["src", "build.py", "lint.py"]
-exclude = [".venv", "data/legacy"]
-pythonVersion = "3.11"
+exclude = [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",
+    ".venv",
+    "data/legacy",
+]
+pythonVersion = "3.14"
 typeCheckingMode = "standard"
+reportCallIssue = "error"

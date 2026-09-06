@@ -14,57 +14,9 @@ import pandas as pd
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SLOTS_PATH = ROOT_DIR / "data" / "slots.json"
 OUT_PNG = ROOT_DIR / "dist" / "llm_cost.png"
+OUT_PROVIDER_PNG = ROOT_DIR / "dist" / "llm_cost_by_provider.png"
 INPUT_COL = "$ / 1M input tokens"
 OUTPUT_COL = "$ / 1M output tokens"
-
-
-def load_data(slots_path: Path, date_override: str | None = None):
-    with open(slots_path, encoding="utf-8") as f:
-        data = json.load(f)
-
-    slots_list = data["slots"] if isinstance(data, dict) and "slots" in data else data
-    df = pd.DataFrame(slots_list)
-    df = df.rename(
-        columns={
-            "provider": "Provider",
-            "slot": "Slot",
-            "model": "Model",
-            "input_cost_per_1m": INPUT_COL,
-            "output_cost_per_1m": OUTPUT_COL,
-            "reference_url": "Reference",
-            "note": "Note",
-        }
-    )
-    df["Model"] = df["Model"].astype(str).str.strip()
-    df[INPUT_COL] = pd.to_numeric(df[INPUT_COL], errors="coerce")
-    df[OUTPUT_COL] = pd.to_numeric(df[OUTPUT_COL], errors="coerce")
-    df["Sum"] = df[INPUT_COL] + df[OUTPUT_COL]
-    df = df.dropna(subset=[INPUT_COL, OUTPUT_COL])
-
-    # 安い順にソート (同額はModel名で安定化)
-    df = df.sort_values(by=["Sum", "Model"], ascending=[True, True])
-    df = df.reset_index(drop=True)
-    df["No."] = np.arange(1, len(df) + 1)
-
-    if date_override:
-        date_str = date_override
-    else:
-        date_str = date.today().isoformat()
-    return df, date_str
-
-
-def parse_args():
-    p = argparse.ArgumentParser(description="LLM API cost graph from slots.json")
-    p.add_argument("--slots", default=str(SLOTS_PATH), help="Path to slots.json")
-    p.add_argument("--date", default=None, help="YYYY-MM-DD (default: today)")
-    p.add_argument("--xlim", type=float, default=None, help="Optional max x-axis limit")
-    p.add_argument("--out", default=str(OUT_PNG), help="Output PNG path (default: dist/llm_cost.png)")
-    return p.parse_args()
-
-
-# Matplotlib 設定
-plt.rcParams["font.sans-serif"] = ["Noto Sans CJK JP", "DejaVu Sans"]
-plt.rcParams["axes.unicode_minus"] = False
 
 provider_colors_aa = {
     "Anthropic": "#CC785C",
@@ -90,6 +42,69 @@ provider_order = [
     "DeepSeek",
 ]
 
+
+def load_data(slots_path: Path, date_override: str | None = None, sort_by: str = "price"):
+    with open(slots_path, encoding="utf-8") as f:
+        data = json.load(f)
+
+    slots_list = data["slots"] if isinstance(data, dict) and "slots" in data else data
+    df = pd.DataFrame(slots_list)
+    df = df.rename(
+        columns={
+            "provider": "Provider",
+            "slot": "Slot",
+            "model": "Model",
+            "input_cost_per_1m": INPUT_COL,
+            "output_cost_per_1m": OUTPUT_COL,
+            "reference_url": "Reference",
+            "note": "Note",
+        }
+    )
+    df["Model"] = df["Model"].astype(str).str.strip()
+    df[INPUT_COL] = pd.to_numeric(df[INPUT_COL], errors="coerce")
+    df[OUTPUT_COL] = pd.to_numeric(df[OUTPUT_COL], errors="coerce")
+    df["Sum"] = df[INPUT_COL] + df[OUTPUT_COL]
+    df = df.dropna(subset=[INPUT_COL, OUTPUT_COL])
+
+    if sort_by == "provider":
+        prov_map = {p: i for i, p in enumerate(provider_order)}
+        df["prov_order"] = df["Provider"].map(lambda p: prov_map.get(str(p), 999))
+        df["orig_idx"] = df.index
+        df = df.sort_values(by=["prov_order", "orig_idx"], ascending=[True, True])
+        df = df.drop(columns=["prov_order", "orig_idx"]).reset_index(drop=True)
+    else:
+        # 安い順にソート (同額はModel名で安定化)
+        df = df.sort_values(by=["Sum", "Model"], ascending=[True, True])
+        df = df.reset_index(drop=True)
+
+    df["No."] = np.arange(1, len(df) + 1)
+
+    if date_override:
+        date_str = date_override
+    else:
+        date_str = date.today().isoformat()
+    return df, date_str
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description="LLM API cost graph from slots.json")
+    p.add_argument("--slots", default=str(SLOTS_PATH), help="Path to slots.json")
+    p.add_argument("--date", default=None, help="YYYY-MM-DD (default: today)")
+    p.add_argument("--xlim", type=float, default=None, help="Optional max x-axis limit")
+    p.add_argument("--out", default=None, help="Output PNG path (default: dist/llm_cost.png)")
+    p.add_argument(
+        "--order",
+        choices=["price", "provider", "both"],
+        default="both",
+        help="Sort order: 'price' (ascending), 'provider' (by provider & model), or 'both' (default: both)",
+    )
+    return p.parse_args()
+
+
+# Matplotlib 設定
+plt.rcParams["font.sans-serif"] = ["Noto Sans CJK JP", "DejaVu Sans"]
+plt.rcParams["axes.unicode_minus"] = False
+
 BAR_HEIGHT = 0.68
 
 
@@ -111,7 +126,7 @@ def build_figure(df, date_str, xlim=None, title_suffix=""):
     y_pos = np.arange(len(labels))
 
     present = [p for p in provider_order if p in set(providers)]
-    extras = sorted({p for p in providers if p not in provider_order})
+    extras = sorted({str(p) for p in providers if str(p) not in provider_order})
     present = present + extras
     prov_handles = [mpatches.Patch(color=provider_colors_aa.get(p, "#64748B"), label=p) for p in present]
     token_handles = [
@@ -123,7 +138,7 @@ def build_figure(df, date_str, xlim=None, title_suffix=""):
         mpatches.Patch(
             facecolor="#4B5563",
             edgecolor="none",
-            label="Output tokens (Solid shade)",
+            label="Output tokens (Provider color)",
         ),
     ]
 
@@ -131,7 +146,7 @@ def build_figure(df, date_str, xlim=None, title_suffix=""):
     height = max(6.5, 0.38 * len(labels) + 2.0)
     fig, ax = plt.subplots(figsize=(13, height), dpi=300)
     for i, (inp, out, prov) in enumerate(zip(input_cost, output_cost, providers)):
-        base = provider_colors_aa.get(prov, "#64748B")
+        base = provider_colors_aa.get(str(prov), "#64748B")
         light = lighten_color(base, amount=0.45)
         ax.barh(y_pos[i], inp, height=BAR_HEIGHT, color=light, edgecolor="none")
         ax.barh(
@@ -147,8 +162,9 @@ def build_figure(df, date_str, xlim=None, title_suffix=""):
     ax.invert_yaxis()
     if xlim:
         ax.set_xlim(0, xlim)
+    title_text = f"LLM API Cost Comparison {title_suffix} ({date_str})".replace("  ", " ").strip()
     ax.set_title(
-        f"LLM API Cost Comparison ({date_str}{title_suffix})",
+        title_text,
         fontsize=14,
         fontweight="bold",
         pad=15,
@@ -185,15 +201,41 @@ def build_figure(df, date_str, xlim=None, title_suffix=""):
 
 def main():
     args = parse_args()
-    df, date_str = load_data(Path(args.slots), args.date)
-    print(f"models: {len(df)}  date: {date_str}  source: {args.slots}")
+    slots_path = Path(args.slots)
 
-    fig = build_figure(df, date_str, xlim=args.xlim)
-    out_path = Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
-    plt.close(fig)
-    print(f"saved: {out_path}")
+    if args.order == "both":
+        # 1. 価格順 (dist/llm_cost.png)
+        df_price, date_str = load_data(slots_path, args.date, sort_by="price")
+        out_price = Path(args.out) if args.out else OUT_PNG
+        fig_price = build_figure(df_price, date_str, xlim=args.xlim)
+        out_price.parent.mkdir(parents=True, exist_ok=True)
+        fig_price.savefig(out_price, dpi=300, bbox_inches="tight")
+        plt.close(fig_price)
+        print(f"saved (by price): {out_price}")
+
+        # 2. プロバイダー順 (dist/llm_cost_by_provider.png)
+        df_prov, _ = load_data(slots_path, args.date, sort_by="provider")
+        out_prov = OUT_PROVIDER_PNG
+        fig_prov = build_figure(df_prov, date_str, xlim=args.xlim, title_suffix="by Provider")
+        fig_prov.savefig(out_prov, dpi=300, bbox_inches="tight")
+        plt.close(fig_prov)
+        print(f"saved (by provider): {out_prov}")
+    elif args.order == "provider":
+        df_prov, date_str = load_data(slots_path, args.date, sort_by="provider")
+        out_prov = Path(args.out) if args.out else OUT_PROVIDER_PNG
+        fig_prov = build_figure(df_prov, date_str, xlim=args.xlim, title_suffix="by Provider")
+        out_prov.parent.mkdir(parents=True, exist_ok=True)
+        fig_prov.savefig(out_prov, dpi=300, bbox_inches="tight")
+        plt.close(fig_prov)
+        print(f"saved (by provider): {out_prov}")
+    else:  # price
+        df_price, date_str = load_data(slots_path, args.date, sort_by="price")
+        out_price = Path(args.out) if args.out else OUT_PNG
+        fig_price = build_figure(df_price, date_str, xlim=args.xlim)
+        out_price.parent.mkdir(parents=True, exist_ok=True)
+        fig_price.savefig(out_price, dpi=300, bbox_inches="tight")
+        plt.close(fig_price)
+        print(f"saved (by price): {out_price}")
 
 
 if __name__ == "__main__":

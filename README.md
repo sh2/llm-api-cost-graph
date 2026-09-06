@@ -15,13 +15,14 @@
 │   ├── slots.json             # 【マスターデータ】全22スロットの定義・最新価格
 │   └── archive.json           # 過去世代モデルの価格履歴アーカイブ
 ├── src/                       # 生成スクリプト群
-│   ├── graph.py               # グラフ画像生成 (dist/llm_cost.png)
+│   ├── graph.py               # グラフ画像生成 (dist/llm_cost.png, dist/llm_cost_by_provider.png)
 │   ├── generate_html.py       # HTMLダッシュボード生成 (dist/index.html)
 │   ├── generate_tables.py     # Qiita用Markdownテーブル生成 (dist/table.md)
 │   ├── check_prices.py        # 各社公式PricingページURL＆スロット確認ツール
 │   └── update_slot.py         # スロット更新＆旧モデル自動アーカイブツール
 ├── dist/                      # 【ビルド生成物 (git除外)】
-│   ├── llm_cost.png           # コスト比較グラフ画像
+│   ├── llm_cost.png           # コスト比較グラフ（価格順）
+│   ├── llm_cost_by_provider.png # コスト比較グラフ（プロバイダー順）
 │   ├── index.html             # インタラクティブHTMLダッシュボード（閲覧用）
 │   └── table.md               # Qiita貼り付け用Markdownテーブル（2枚）
 ├── build.py                   # 全成果物の一括ビルドスクリプト
@@ -163,7 +164,7 @@ AI が裏側で自動実行している各スクリプトは、開発や手動�
 .venv/bin/python build.py
 ```
 
-* 出力: `dist/llm_cost.png`, `dist/index.html`, `dist/table.md`
+* 出力: `dist/llm_cost.png` (価格順), `dist/llm_cost_by_provider.png` (プロバイダー順), `dist/index.html`, `dist/table.md`
 
 ### 2. スロット情報の更新 & 自動アーカイブ (`src/update_slot.py`)
 

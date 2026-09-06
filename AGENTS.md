@@ -137,7 +137,7 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
      .venv/bin/python build.py
      ```
 
-   * これにより、`dist/llm_cost.png`、`dist/index.html`、`dist/table.md` が一括再生成されます。
+   * これにより、`dist/llm_cost.png`、`dist/llm_cost_by_provider.png`、`dist/index.html`、`dist/table.md` が一括再生成されます。
 5. **ステップ 5: コード & ドキュメントの品質検証 (Lint)**
    * 以下を実行し、Ruff、Pylance 型チェック、markdownlint がすべて PASS することを確認します：
 

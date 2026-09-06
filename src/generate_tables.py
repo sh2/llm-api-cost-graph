@@ -65,16 +65,25 @@ def generate_markdown_tables(slots_data: list, date_str: str) -> str:
     t1_lines = [
         "### 1. Price List by Provider & Model",
         "",
-        "| No | Provider | Model | 1M Input | 1M Output | Total | Official Link | Note |",
-        "| :-: | :--- | :--- | -: | -: | -: | :-: | :--- |",
+        "| No | Provider | Model | 1M Input | 1M Output |",
+        "| :-: | :--- | :--- | -: | -: |",
     ]
+    t1_notes: list[str] = []
     for i, it in enumerate(by_provider, 1):
-        link_md = f"[Official]({it['url']})" if it["url"] else "-"
-        note_str = it["note"] if it["note"] else "-"
+        note_str = it["note"].strip()
+        if note_str:
+            t1_notes.append(note_str)
+            mark = f" ※{len(t1_notes)}"
+        else:
+            mark = ""
         t1_lines.append(
-            f"| {i} | **{it['provider']}** | {it['model']} | "
-            f"{fmt_usd(it['input'])} | {fmt_usd(it['output'])} | **{fmt_usd(it['total'])}** | {link_md} | {note_str} |"
+            f"| {i} | **{it['provider']}** | {it['model']}{mark} | {fmt_usd(it['input'])} | {fmt_usd(it['output'])} |"
         )
+
+    if t1_notes:
+        t1_lines.append("")
+        for idx, n in enumerate(t1_notes, 1):
+            t1_lines.append(f"* ※{idx}: {n}")
 
     # --- 2. 価格が安い順（昇順）の表 ---
     by_price = sorted(items, key=lambda x: (x["total"], x["model"]))
@@ -82,15 +91,25 @@ def generate_markdown_tables(slots_data: list, date_str: str) -> str:
     t2_lines = [
         "### 2. Price Ranking (Ascending Order by Total Cost)",
         "",
-        "| Rank | Model | Provider | 1M Input | 1M Output | Total | Note |",
-        "| :-: | :--- | :--- | -: | -: | -: | :--- |",
+        "| Rank | Model | Provider | 1M Input | 1M Output |",
+        "| :-: | :--- | :--- | -: | -: |",
     ]
+    t2_notes: list[str] = []
     for i, it in enumerate(by_price, 1):
-        note_str = it["note"] if it["note"] else "-"
+        note_str = it["note"].strip()
+        if note_str:
+            t2_notes.append(note_str)
+            mark = f" ※{len(t2_notes)}"
+        else:
+            mark = ""
         t2_lines.append(
-            f"| {i} | **{it['model']}** | {it['provider']} | "
-            f"{fmt_usd(it['input'])} | {fmt_usd(it['output'])} | **{fmt_usd(it['total'])}** | {note_str} |"
+            f"| {i} | **{it['model']}**{mark} | {it['provider']} | {fmt_usd(it['input'])} | {fmt_usd(it['output'])} |"
         )
+
+    if t2_notes:
+        t2_lines.append("")
+        for idx, n in enumerate(t2_notes, 1):
+            t2_lines.append(f"* ※{idx}: {n}")
 
     content = f"""<!--
   LLM API Cost Comparison Markdown Tables

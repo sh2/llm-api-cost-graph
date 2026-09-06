@@ -110,7 +110,7 @@ def generate_html(slots_data: list, date_str: str) -> str:
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <a href="llm_cost.png" download class="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-xl transition shadow-sm">
+          <a id="download-link" href="llm_cost.png" download class="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-xl transition shadow-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
             グラフ画像を保存
           </a>
@@ -120,14 +120,22 @@ def generate_html(slots_data: list, date_str: str) -> str:
 
     <!-- Graph Card -->
     <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200">
-      <div class="flex items-center justify-between mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
         <div>
           <h2 class="text-xl font-bold text-slate-900">コスト比較グラフ (全22スロット)</h2>
-          <p class="text-sm text-slate-500">Input (薄色) + Output (濃色) の積層バーグラフ（安い順）</p>
+          <p id="graph-subtitle" class="text-sm text-slate-500">Input (薄色) + Output (濃色) の積層バーグラフ（安い順）</p>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start sm:self-auto">
+          <button id="btn-graph-price" onclick="setGraphMode('price')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+            価格順 (安い順)
+          </button>
+          <button id="btn-graph-provider" onclick="setGraphMode('provider')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            プロバイダー順
+          </button>
         </div>
       </div>
       <div class="rounded-xl overflow-hidden border border-slate-100 bg-slate-50 flex items-center justify-center p-2">
-        <img src="llm_cost.png" alt="LLM API Cost Comparison" class="w-full max-w-5xl rounded-lg shadow-sm">
+        <img id="graph-img" src="llm_cost.png" alt="LLM API Cost Comparison" class="w-full max-w-5xl rounded-lg shadow-sm">
       </div>
     </section>
 
@@ -317,9 +325,31 @@ def generate_html(slots_data: list, date_str: str) -> str:
           `;
           tbody.appendChild(tr);
         }});
-      }}
 
-      document.getElementById('matchCount').textContent = `${{RAW_DATA.length}} 件中 ${{filtered.length}} 件表示`;
+        document.getElementById('matchCount').textContent = `${{RAW_DATA.length}} 件中 ${{filtered.length}} 件表示`;
+      }}
+    }}
+
+    function setGraphMode(mode) {{
+      const img = document.getElementById('graph-img');
+      const subtitle = document.getElementById('graph-subtitle');
+      const btnPrice = document.getElementById('btn-graph-price');
+      const btnProv = document.getElementById('btn-graph-provider');
+      const dlLink = document.getElementById('download-link');
+
+      if (mode === 'provider') {{
+        img.src = 'llm_cost_by_provider.png';
+        subtitle.textContent = 'Input (薄色) + Output (濃色) の積層バーグラフ（プロバイダー＆モデル順）';
+        btnProv.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+        btnPrice.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        if (dlLink) dlLink.href = 'llm_cost_by_provider.png';
+      }} else {{
+        img.src = 'llm_cost.png';
+        subtitle.textContent = 'Input (薄色) + Output (濃色) の積層バーグラフ（安い順）';
+        btnPrice.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+        btnProv.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        if (dlLink) dlLink.href = 'llm_cost.png';
+      }}
     }}
 
     // Initial render
