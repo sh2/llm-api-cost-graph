@@ -63,16 +63,16 @@ def generate_markdown_tables(slots_data: list, date_str: str) -> str:
     by_provider = sorted(items, key=prov_sort_key)
 
     t1_lines = [
-        "### 1. プロバイダー＆モデル別 価格一覧表",
+        "### 1. Price List by Provider & Model",
         "",
-        "| No | プロバイダー | スロット | モデル名 | 1M Input | 1M Output | 合計 | 公式リンク | 備考 |",
-        "| :-: | :--- | :--- | :--- | -: | -: | -: | :-: | :--- |",
+        "| No | Provider | Model | 1M Input | 1M Output | Total | Official Link | Note |",
+        "| :-: | :--- | :--- | -: | -: | -: | :-: | :--- |",
     ]
     for i, it in enumerate(by_provider, 1):
-        link_md = f"[公式]({it['url']})" if it["url"] else "-"
+        link_md = f"[Official]({it['url']})" if it["url"] else "-"
         note_str = it["note"] if it["note"] else "-"
         t1_lines.append(
-            f"| {i} | **{it['provider']}** | `{it['slot']}` | {it['model']} | "
+            f"| {i} | **{it['provider']}** | {it['model']} | "
             f"{fmt_usd(it['input'])} | {fmt_usd(it['output'])} | **{fmt_usd(it['total'])}** | {link_md} | {note_str} |"
         )
 
@@ -80,25 +80,25 @@ def generate_markdown_tables(slots_data: list, date_str: str) -> str:
     by_price = sorted(items, key=lambda x: (x["total"], x["model"]))
 
     t2_lines = [
-        "### 2. 合計価格が安い順（昇順ランキング）",
+        "### 2. Price Ranking (Ascending Order by Total Cost)",
         "",
-        "| 順位 | モデル名 | プロバイダー | スロット | 1M Input | 1M Output | 合計 | 備考 |",
-        "| :-: | :--- | :--- | :--- | -: | -: | -: | :--- |",
+        "| Rank | Model | Provider | 1M Input | 1M Output | Total | Note |",
+        "| :-: | :--- | :--- | -: | -: | -: | :--- |",
     ]
     for i, it in enumerate(by_price, 1):
         note_str = it["note"] if it["note"] else "-"
         t2_lines.append(
-            f"| {i} | **{it['model']}** | {it['provider']} | `{it['slot']}` | "
+            f"| {i} | **{it['model']}** | {it['provider']} | "
             f"{fmt_usd(it['input'])} | {fmt_usd(it['output'])} | **{fmt_usd(it['total'])}** | {note_str} |"
         )
 
     content = f"""<!--
-  Qiita 記事貼り付け用 Markdown 価格表
-  生成日: {date_str}
-  マスターデータ: data/slots.json (9社22スロット)
+  LLM API Cost Comparison Markdown Tables
+  Generated: {date_str}
+  Master data: data/slots.json ({len(PROVIDER_ORDER)} providers, {len(slots_data)} slots)
 -->
 
-## 📊 LLM API コスト比較表 ({date_str} 調査)
+## 📊 LLM API Cost Comparison Tables (As of {date_str})
 
 {chr(10).join(t1_lines)}
 
