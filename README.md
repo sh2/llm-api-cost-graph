@@ -23,6 +23,9 @@
 │   ├── update_slot.py         # スロット更新＆旧モデル自動アーカイブツール
 │   └── templates/             # HTMLダッシュボードテンプレート
 │       └── index.html         # インタラクティブUIテンプレート
+├── tests/                     # 【ユニットテスト】計算・バリデーション・更新動作検証
+│   ├── test_common.py         # コスト計算精度・フォーマット・データ検証テスト
+│   └── test_update_slot.py    # スロット更新・アーカイブ自動退避テスト
 ├── dist/                      # 【ビルド生成物 (git除外)】
 │   ├── llm_cost_by_price.png  # コスト比較グラフ（標準価格順）
 │   ├── llm_cost_by_provider.png # コスト比較グラフ（プロバイダー順）
@@ -182,7 +185,7 @@ AI が裏側で自動実行している各スクリプトは、開発や手動�
 
 ### 3. コード & ドキュメントの品質検証 (`lint.py`)
 
-Python（Ruff 構文/フォーマット、Pylance 静的型チェック）、Markdown（markdownlint）、およびデータ整合性（slots & archive）を一括検証します：
+Python（Ruff 構文/フォーマット、Pylance 静的型チェック）、Markdown（markdownlint）、データ整合性（slots & archive）、および pytest ユニットテストを一括実行・検証します：
 
 ```bash
 # 一括検証

@@ -25,7 +25,7 @@ indent-style = "space"
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-include = ["src", "build.py", "lint.py"]
+include = ["src", "tests", "build.py", "lint.py"]
 extraPaths = ["src"]
 exclude = [
     "**/node_modules",
@@ -37,3 +37,8 @@ exclude = [
 pythonVersion = "3.14"
 typeCheckingMode = "standard"
 reportCallIssue = "error"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

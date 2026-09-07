@@ -220,6 +220,7 @@ Python ソースコード (`.py`)、Markdown ファイル (`.md`)、およびマ
 * **Python**: `ruff` による構文・スタイル・フォーマット検証、および `Pylance` (`pyright`) による静的型チェック
 * **Markdown**: `markdownlint-cli` による記法・空行・構造検証
 * **データ整合性**: `src/common.py` の `validate_slots` および `validate_archive` による slots.json (22スロット) と archive.json の完全性・必須フィールド・非負価格の検証
+* **ユニットテスト**: `pytest` によるコスト計算精度・フォーマット・バリデーション・更新退避動作の自動検証
 
 ### ② 自動修復
 

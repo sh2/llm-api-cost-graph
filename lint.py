@@ -28,10 +28,11 @@ def main():
     parser.add_argument("--py-only", action="store_true", help="Only lint Python files.")
     parser.add_argument("--md-only", action="store_true", help="Only lint Markdown files.")
     parser.add_argument("--no-type-check", action="store_true", help="Skip Pylance/Pyright static type checking.")
+    parser.add_argument("--no-tests", action="store_true", help="Skip running pytest unit tests.")
     args = parser.parse_args()
 
     success = True
-    py_files = ["src", "build.py", "lint.py"]
+    py_files = ["src", "tests", "build.py", "lint.py"]
 
     # 1. Python Lint & Format & Type Check
     if not args.md_only:
@@ -113,6 +114,15 @@ def main():
             print(f"✗ archive.json: Data integrity check failed ({len(errors_arch)} error(s)):")
             for err in errors_arch:
                 print(f"    - {err}")
+            success = False
+
+    # 4. Unit Tests (pytest)
+    if not args.py_only and not args.md_only and not args.no_tests:
+        print("\n==========================================")
+        print("  Running Unit Tests (pytest)")
+        print("==========================================")
+        pytest_bin = VENV_BIN / "pytest" if (VENV_BIN / "pytest").exists() else Path("pytest")
+        if not run_cmd([str(pytest_bin)], "pytest unit tests"):
             success = False
 
     print("\n==========================================")
