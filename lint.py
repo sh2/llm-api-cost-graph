@@ -80,21 +80,38 @@ def main():
             if not run_cmd(md_cmd, "markdownlint"):
                 success = False
 
-    # 3. Data Validation (data/slots.json)
+    # 3. Data Validation (data/slots.json & data/archive.json)
     if not args.py_only and not args.md_only:
         print("\n==========================================")
-        print("  Checking Data Integrity (data/slots.json)")
+        print("  Checking Data Integrity (slots & archive)")
         print("==========================================")
         sys.path.insert(0, str(ROOT_DIR / "src"))
-        from common import load_slots_raw, validate_slots
+        from common import (
+            load_archive_raw,
+            load_slots_raw,
+            validate_archive,
+            validate_slots,
+        )
 
+        # 3.1 slots.json
         slots = load_slots_raw()
-        valid, errors = validate_slots(slots)
-        if valid:
-            print(f"✓ Data integrity check passed ({len(slots)} slots verified).")
+        valid_slots, errors_slots = validate_slots(slots)
+        if valid_slots:
+            print(f"✓ slots.json: Data integrity check passed ({len(slots)} slots verified).")
         else:
-            print(f"✗ Data integrity check failed ({len(errors)} error(s)):")
-            for err in errors:
+            print(f"✗ slots.json: Data integrity check failed ({len(errors_slots)} error(s)):")
+            for err in errors_slots:
+                print(f"    - {err}")
+            success = False
+
+        # 3.2 archive.json
+        archive = load_archive_raw()
+        valid_arch, errors_arch = validate_archive(archive)
+        if valid_arch:
+            print(f"✓ archive.json: Data integrity check passed ({len(archive)} entries verified).")
+        else:
+            print(f"✗ archive.json: Data integrity check failed ({len(errors_arch)} error(s)):")
+            for err in errors_arch:
                 print(f"    - {err}")
             success = False
 

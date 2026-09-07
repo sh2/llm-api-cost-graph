@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from common import ARCHIVE_PATH, SLOTS_PATH
+from common import ARCHIVE_PATH, SLOTS_PATH, validate_slots
 
 
 def parse_args():
@@ -24,7 +24,12 @@ def parse_args():
         "--cache-read",
         default=None,
         type=float,
-        help="Cache read cost per 1M tokens ($) (default: keep existing or None)",
+        help="Cache read cost per 1M tokens ($) (default: inherit previous value unless --no-cache is set)",
+    )
+    parser.add_argument(
+        "--no-cache",
+        action="store_true",
+        help="Explicitly set cache read cost to None (no cache discount supported)",
     )
     parser.add_argument("--output", required=True, type=float, help="Output cost per 1M tokens ($)")
     parser.add_argument("--ref", default=None, help="Reference URL (default: keep existing reference URL)")
@@ -76,7 +81,39 @@ def main():
     old_slot = slots[target_idx]
     today_str = datetime.date.today().isoformat()
 
-    # 3. 旧モデル情報を archive.json に退避
+    # 3. 新スロット情報の構築 & キャッシュ読み込み単価の決定
+    if args.no_cache:
+        cache_read = None
+    elif args.cache_read is not None:
+        cache_read = float(args.cache_read)
+    else:
+        cache_read = old_slot.get("cache_read_cost_per_1m")
+        if cache_read is not None:
+            print(f"ℹ️ Notice: --cache-read not specified. Inherited previous value: ${cache_read:.4f}")
+
+    ref_url = args.ref if args.ref is not None else old_slot.get("reference_url", "")
+    new_slot = {
+        "provider": old_slot.get("provider"),  # 正式なプロバイダ表記を維持
+        "slot": old_slot.get("slot"),  # 正式なスロット表記を維持
+        "model": args.model.strip(),
+        "input_cost_per_1m": float(args.input),
+        "cache_read_cost_per_1m": cache_read,
+        "output_cost_per_1m": float(args.output),
+        "reference_url": ref_url,
+        "note": args.note.strip(),
+    }
+
+    # 4. バリデーションチェック (保存前セーフティネット)
+    test_slots = list(slots)
+    test_slots[target_idx] = new_slot
+    valid, errors = validate_slots(test_slots)
+    if not valid:
+        print("\n✗ Validation Error: Update aborted due to invalid slot configuration:")
+        for err in errors:
+            print(f"    - {err}")
+        sys.exit(1)
+
+    # 5. 旧モデル情報を archive.json に退避
     archive_data = load_json(ARCHIVE_PATH)
     if not isinstance(archive_data, list):
         archive_data = []
@@ -97,19 +134,7 @@ def main():
     print(f"✓ Archived old model to {ARCHIVE_PATH}:")
     print(f"    {old_slot.get('provider')} / {old_slot.get('slot')}: {old_slot.get('model')} (Archived on {today_str})")
 
-    # 4. slots.json のスロットを新モデル情報で更新
-    ref_url = args.ref if args.ref is not None else old_slot.get("reference_url", "")
-    cache_read = float(args.cache_read) if args.cache_read is not None else old_slot.get("cache_read_cost_per_1m")
-    new_slot = {
-        "provider": old_slot.get("provider"),  # 正式なプロバイダ表記を維持
-        "slot": old_slot.get("slot"),  # 正式なスロット表記を維持
-        "model": args.model.strip(),
-        "input_cost_per_1m": float(args.input),
-        "cache_read_cost_per_1m": cache_read,
-        "output_cost_per_1m": float(args.output),
-        "reference_url": ref_url,
-        "note": args.note.strip(),
-    }
+    # 6. slots.json の保存
     slots[target_idx] = new_slot
     save_json(SLOTS_PATH, slots_data)
     print(f"✓ Updated slot in {SLOTS_PATH}:")
@@ -117,6 +142,8 @@ def main():
     print(f"    Input: ${new_slot['input_cost_per_1m']:.4f} / 1M tokens")
     if new_slot["cache_read_cost_per_1m"] is not None:
         print(f"    Cache Read: ${new_slot['cache_read_cost_per_1m']:.4f} / 1M tokens")
+    else:
+        print("    Cache Read: None (No cache discount)")
     print(f"    Output: ${new_slot['output_cost_per_1m']:.4f} / 1M tokens")
     print(f"    Reference: {new_slot['reference_url']}")
     if new_slot["note"]:

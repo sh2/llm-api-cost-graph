@@ -85,6 +85,18 @@ def load_slots_raw(slots_path: Path | None = None) -> list[dict[str, Any]]:
     return []
 
 
+def load_archive_raw(archive_path: Path | None = None) -> list[dict[str, Any]]:
+    """archive.json から生の辞書リストを読み込む."""
+    path = archive_path or ARCHIVE_PATH
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    if isinstance(data, list):
+        return data
+    return []
+
+
 def enrich_slot(slot: dict[str, Any]) -> dict[str, Any]:
     """スロットデータに実効値・合計値・エージェントコスト等を付加して正規化."""
     inp = float(slot.get("input_cost_per_1m", 0.0))
@@ -167,6 +179,52 @@ def validate_slots(slots_data: list[dict[str, Any]]) -> tuple[bool, list[str]]:
             except ValueError, TypeError:
                 errors.append(
                     f"スロット #{idx} ('{prov}/{slot_name}'): 'cache_read_cost_per_1m' が数値に変換できません ({cache_val})"
+                )
+
+    return (len(errors) == 0, errors)
+
+
+def validate_archive(archive_data: list[dict[str, Any]]) -> tuple[bool, list[str]]:
+    """archive.json のデータ整合性を検証."""
+    errors: list[str] = []
+    required_keys = ["provider", "model", "input_cost_per_1m", "output_cost_per_1m", "archived_date"]
+
+    for idx, item in enumerate(archive_data, 1):
+        for k in required_keys:
+            if k not in item or item[k] is None or (isinstance(item[k], str) and not item[k].strip()):
+                errors.append(f"アーカイブ #{idx}: 必須フィールド '{k}' が欠落または空です")
+
+        for cost_key in ["input_cost_per_1m", "output_cost_per_1m"]:
+            val = item.get(cost_key)
+            if val is not None:
+                try:
+                    num = float(val)
+                    if num < 0:
+                        errors.append(f"アーカイブ #{idx} ('{item.get('model')}'): '{cost_key}' が負の値です ({num})")
+                except ValueError, TypeError:
+                    errors.append(
+                        f"アーカイブ #{idx} ('{item.get('model')}'): '{cost_key}' が数値に変換できません ({val})"
+                    )
+
+        cache_val = item.get("cache_read_cost_per_1m")
+        if cache_val is not None:
+            try:
+                c_num = float(cache_val)
+                if c_num < 0:
+                    errors.append(
+                        f"アーカイブ #{idx} ('{item.get('model')}'): 'cache_read_cost_per_1m' が負の値です ({c_num})"
+                    )
+            except ValueError, TypeError:
+                errors.append(
+                    f"アーカイブ #{idx} ('{item.get('model')}'): 'cache_read_cost_per_1m' が数値に変換できません ({cache_val})"
+                )
+
+        date_val = item.get("archived_date")
+        if isinstance(date_val, str):
+            parts = date_val.split("-")
+            if len(parts) != 3 or not all(p.isdigit() for p in parts):
+                errors.append(
+                    f"アーカイブ #{idx} ('{item.get('model')}'): 'archived_date' の形式が不正です ({date_val})"
                 )
 
     return (len(errors) == 0, errors)

@@ -175,12 +175,12 @@ AI が裏側で自動実行している各スクリプトは、開発や手動�
 旧モデル情報を `data/archive.json` に自動退避し、`data/slots.json` を新モデル情報に安全に更新します：
 
 ```bash
-.venv/bin/python src/update_slot.py --provider Google --slot Flash --model "Gemini 3.9 Flash" --input 0.8 --output 4.0
+.venv/bin/python src/update_slot.py --provider Google --slot Flash --model "Gemini 3.9 Flash" --input 0.8 --cache-read 0.08 --output 4.0
 ```
 
 ### 3. コード & ドキュメントの品質検証 (`lint.py`)
 
-Python（Ruff 構文/フォーマット、Pylance 静的型チェック）および Markdown（markdownlint）を一括検証します：
+Python（Ruff 構文/フォーマット、Pylance 静的型チェック）、Markdown（markdownlint）、およびデータ整合性（slots & archive）を一括検証します：
 
 ```bash
 # 一括検証

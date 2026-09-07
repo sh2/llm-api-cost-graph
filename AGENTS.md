@@ -138,7 +138,7 @@ Web 検索ツールを使用する場合は、以下の形式でノイズを排�
    * これにより、**現行の旧モデル情報が `data/archive.json` に退避日（`archived_date`）付きで自動保存**され、`data/slots.json` が安全に更新されます。
 
      ```bash
-     .venv/bin/python src/update_slot.py --provider <Provider> --slot <Slot> --model "<Model>" --input <InPrice> [--cache-read <CachePrice>] --output <OutPrice> [--ref "<URL>"] [--note "<Note>"]
+     .venv/bin/python src/update_slot.py --provider <Provider> --slot <Slot> --model "<Model>" --input <InPrice> [--cache-read <CachePrice> | --no-cache] --output <OutPrice> [--ref "<URL>"] [--note "<Note>"]
      ```
 
 3. **ステップ 3: ドキュメントの同期**
@@ -219,7 +219,7 @@ Python ソースコード (`.py`)、Markdown ファイル (`.md`)、およびマ
 
 * **Python**: `ruff` による構文・スタイル・フォーマット検証、および `Pylance` (`pyright`) による静的型チェック
 * **Markdown**: `markdownlint-cli` による記法・空行・構造検証
-* **データ整合性**: `src/common.py` の `validate_slots` による 22スロット完全性・必須フィールド・非負価格の検証
+* **データ整合性**: `src/common.py` の `validate_slots` および `validate_archive` による slots.json (22スロット) と archive.json の完全性・必須フィールド・非負価格の検証
 
 ### ② 自動修復
 
