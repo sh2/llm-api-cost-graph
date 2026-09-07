@@ -20,7 +20,9 @@
 │   ├── generate_html.py       # HTMLダッシュボード生成 (dist/index.html)
 │   ├── generate_tables.py     # Qiita用Markdownテーブル生成 (dist/table.md)
 │   ├── check_prices.py        # 各社公式PricingページURL＆スロット確認ツール
-│   └── update_slot.py         # スロット更新＆旧モデル自動アーカイブツール
+│   ├── update_slot.py         # スロット更新＆旧モデル自動アーカイブツール
+│   └── templates/             # HTMLダッシュボードテンプレート
+│       └── index.html         # インタラクティブUIテンプレート
 ├── dist/                      # 【ビルド生成物 (git除外)】
 │   ├── llm_cost_by_price.png  # コスト比較グラフ（標準価格順）
 │   ├── llm_cost_by_provider.png # コスト比較グラフ（プロバイダー順）

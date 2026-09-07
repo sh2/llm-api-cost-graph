@@ -11,6 +11,8 @@ DATA_DIR = ROOT_DIR / "data"
 SLOTS_PATH = DATA_DIR / "slots.json"
 ARCHIVE_PATH = DATA_DIR / "archive.json"
 DIST_DIR = ROOT_DIR / "dist"
+TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
+TEMPLATE_HTML_PATH = TEMPLATES_DIR / "index.html"
 
 # Artificial Analysis (https://artificialanalysis.ai/) 準拠のブランドカラー
 PROVIDER_COLORS: dict[str, str] = {
