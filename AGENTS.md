@@ -54,7 +54,7 @@ AI エージェントが本プロジェクトで作業を行う際は、以下�
 | 18 | | `GLM` | 主力無印 | GLM-5.3 | $1.40 | $0.26 | $4.40 |
 | 19 | **Alibaba** | `Flash` | 下位・軽量 | Qwen3.8-Flash | $0.15 | $0.016 | $0.47 |
 | 20 | | `Max` | 最上位 | Qwen3.8-Max | $2.00 | $0.25 | $6.00 |
-| 21 | **DeepSeek** | `Flash` | 下位・最安 (Off-peak) | DeepSeek-V4-Flash | $0.22 | $0.007 | $0.66 |
+| 21 | **DeepSeek** | `Flash` | 下位・最安 (Off-peak) | DeepSeek-V4.1-Flash | $0.15 | $0.003 | $0.60 |
 | 22 | | `Pro` | 上位・推論 (Off-peak) | DeepSeek-V4-Pro | $0.66 | $0.022 | $1.98 |
 
 ---

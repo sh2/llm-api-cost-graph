@@ -204,10 +204,10 @@
     {
       "provider": "DeepSeek",
       "slot": "Flash",
-      "model": "DeepSeek-V4-Flash",
-      "input_cost_per_1m": 0.22,
-      "cache_read_cost_per_1m": 0.007,
-      "output_cost_per_1m": 0.66,
+      "model": "DeepSeek-V4.1-Flash",
+      "input_cost_per_1m": 0.15,
+      "cache_read_cost_per_1m": 0.003,
+      "output_cost_per_1m": 0.6,
       "reference_url": "https://api-docs.deepseek.com/quick_start/pricing/",
       "note": "Off-peak rate"
     },
