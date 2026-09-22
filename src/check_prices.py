@@ -1,6 +1,6 @@
 """スロット一覧および各社公式Pricing URL確認スクリプト (data/slots.json)."""
 
-from common import SLOTS_PATH, load_slots_raw
+from common import EXPECTED_SLOT_COUNT, SLOTS_PATH, load_slots_raw
 
 
 def main():
@@ -10,7 +10,7 @@ def main():
         return
 
     print("\n" + "=" * 105)
-    print(f"  LLM API 固定 22 スロット一覧 & 公式 Reference URL ({len(slots)} slots)")
+    print(f"  LLM API 固定 {EXPECTED_SLOT_COUNT} スロット一覧 & 公式 Reference URL ({len(slots)} slots)")
     print("=" * 105)
     print(
         f"{'No':<3} | {'Provider':<12} | {'Slot':<12} | {'Model':<25} | "

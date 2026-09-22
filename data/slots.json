@@ -1,5 +1,5 @@
 {
-  "_comment": "9 Providers, 22 Slots master definition for LLM API cost tracking",
+  "_comment": "10 Providers, 24 Slots master definition for LLM API cost tracking",
   "slots": [
     {
       "provider": "OpenAI",
@@ -220,6 +220,26 @@
       "output_cost_per_1m": 1.98,
       "reference_url": "https://api-docs.deepseek.com/quick_start/pricing/",
       "note": "Off-peak rate"
+    },
+    {
+      "provider": "Xiaomi",
+      "slot": "Flash",
+      "model": "MiMo-V2.6-Flash",
+      "input_cost_per_1m": 0.14,
+      "cache_read_cost_per_1m": 0.0028,
+      "output_cost_per_1m": 0.28,
+      "reference_url": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go",
+      "note": ""
+    },
+    {
+      "provider": "Xiaomi",
+      "slot": "Pro",
+      "model": "MiMo-V2.6-Pro",
+      "input_cost_per_1m": 0.435,
+      "cache_read_cost_per_1m": 0.0036,
+      "output_cost_per_1m": 0.87,
+      "reference_url": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go",
+      "note": ""
     }
   ]
 }
