@@ -1,5 +1,16 @@
 [
   {
+    "provider": "xAI",
+    "slot": "Grok",
+    "model": "Grok 4.6",
+    "input_cost_per_1m": 2.0,
+    "cache_read_cost_per_1m": 0.5,
+    "output_cost_per_1m": 6.0,
+    "reference_url": "https://docs.x.ai/developers/models",
+    "note": "",
+    "archived_date": "2026-09-22"
+  },
+  {
     "provider": "DeepSeek",
     "slot": "Flash",
     "model": "DeepSeek-V4-Flash",
