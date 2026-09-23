@@ -87,10 +87,11 @@ def generate_markdown_tables(slots_data: list, date_str: str) -> str:
     t3_lines = [
         "### 3. Coding Agent Task Cost Ranking (Ascending Order)",
         "",
-        "> **シナリオ基準:** 入力 1M tokens (キャッシュヒット 99.0% / 新規入力 1.0%) ＋ 出力 3,500 tokens (対入力 0.35%)",
-        "> 計算式: $\\text{Agent Cost} = 0.99 \\times P_{\\text{cache}} + 0.01 \\times P_{\\text{input}} + 0.0035 \\times P_{\\text{output}}$",
+        "* **シナリオ基準**: 入力 100M tokens (キャッシュヒット 99.0% / 新規入力 1.0%) ＋ 出力 350k tokens (対入力 0.35%)",
+        "* **利用想定**: コンテキストが蓄積した状態での約30〜40タスク分（**積極利用での1日分、通常利用の2〜3日分目安**）",
+        "* **計算式**: $\\text{Agent Cost} = 99 \\times P_{\\text{cache}} + 1 \\times P_{\\text{input}} + 0.35 \\times P_{\\text{output}}$",
         "",
-        "| Rank | Model | 1M Cache | 1M Input | 1M Output | Agent Task Cost |",
+        "| Rank | Model | 1M Cache | 1M Input | 1M Output | Agent Cost (100M) |",
         "| :-: | :--- | -: | -: | -: | -: |",
     ]
     t3_notes: list[str] = []

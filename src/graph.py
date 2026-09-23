@@ -262,17 +262,17 @@ def build_agent_figure(df, date_str, xlim=None, legend_loc="upper right"):
         mpatches.Patch(
             facecolor="#E2E8F0",
             edgecolor="#94A3B8",
-            label="Cache Read (99% / 990k tokens)",
+            label="Cache Read (99% / 99M tokens)",
         ),
         mpatches.Patch(
             facecolor="#94A3B8",
             edgecolor="#64748B",
-            label="Miss Input (1% / 10k tokens)",
+            label="Miss Input (1% / 1M tokens)",
         ),
         mpatches.Patch(
             facecolor="#475569",
             edgecolor="none",
-            label="Output (0.35% / 3,500 tokens)",
+            label="Output (0.35% / 350k tokens)",
         ),
     ]
 
@@ -310,7 +310,7 @@ def build_agent_figure(df, date_str, xlim=None, legend_loc="upper right"):
         ax.text(
             tot + (max_val * 0.012),
             y_pos[i],
-            f"${tot:.4f}",
+            f"${tot:.2f}",
             va="center",
             ha="left",
             fontsize=8.5,
@@ -329,7 +329,7 @@ def build_agent_figure(df, date_str, xlim=None, legend_loc="upper right"):
 
     title_text = (
         f"Coding Agent Task Cost Comparison ({date_str})\n"
-        r"$\bf{Scenario:}$ 1M Normalized Input (99% Cache Hit, 1% Miss) + 3,500 Output Tokens"
+        r"$\bf{Scenario:}$ 100M Normalized Input (99% Cache Hit, 1% Miss) + 350k Output Tokens (Heavy 1-Day / Normal 2-3 Days)"
     )
     ax.set_title(
         title_text,
@@ -338,7 +338,7 @@ def build_agent_figure(df, date_str, xlim=None, legend_loc="upper right"):
         pad=15,
         loc="center",
     )
-    ax.set_xlabel("Effective Cost ($) per 1M Input Tokens Task", fontsize=11, labelpad=8)
+    ax.set_xlabel("Effective Cost ($) per 100M Input Tokens Task", fontsize=11, labelpad=8)
     ax.grid(axis="x", linestyle="--", alpha=0.5)
     ax.set_axisbelow(True)
 

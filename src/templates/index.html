@@ -58,7 +58,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
         <div>
           <h2 class="text-xl font-bold text-slate-900">コスト比較グラフ (全23スロット)</h2>
-          <p id="graph-subtitle" class="text-sm text-slate-500">コーディングエージェント実効コスト順（キャッシュ99%・出力0.35%想定）</p>
+          <p id="graph-subtitle" class="text-sm text-slate-500">コーディングエージェント実効コスト順（100M入力・キャッシュ99%・出力350k想定：積極1日分/通常2〜3日分）</p>
         </div>
         <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start sm:self-auto gap-1">
           <button id="btn-graph-agent" onclick="setGraphMode('agent')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
@@ -99,14 +99,14 @@
         <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-2">
           <div class="flex justify-between items-center">
             <label class="text-xs font-semibold text-slate-300">総入力トークン (Total Input)</label>
-            <span id="label-input-tokens" class="text-xs font-mono font-bold text-blue-400">1,000,000</span>
+            <span id="label-input-tokens" class="text-xs font-mono font-bold text-blue-400">100,000,000</span>
           </div>
-          <input type="range" id="slider-input-tokens" min="100000" max="5000000" step="50000" value="1000000"
+          <input type="range" id="slider-input-tokens" min="10000000" max="500000000" step="5000000" value="100000000"
                  class="w-full accent-blue-500 cursor-pointer" oninput="onSimulatorChange()">
           <div class="flex justify-between text-[10px] text-slate-400">
-            <span>100k</span>
-            <span>1M (約15ターン)</span>
-            <span>5M</span>
+            <span>10M</span>
+            <span>100M (積極1日/通常2-3日)</span>
+            <span>500M</span>
           </div>
         </div>
 
@@ -129,14 +129,14 @@
         <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-2">
           <div class="flex justify-between items-center">
             <label class="text-xs font-semibold text-slate-300">出力トークン (Output Tokens)</label>
-            <span id="label-output-tokens" class="text-xs font-mono font-bold text-purple-400">3,500</span>
+            <span id="label-output-tokens" class="text-xs font-mono font-bold text-purple-400">350,000</span>
           </div>
-          <input type="range" id="slider-output-tokens" min="500" max="50000" step="500" value="3500"
+          <input type="range" id="slider-output-tokens" min="50000" max="5000000" step="50000" value="350000"
                  class="w-full accent-purple-500 cursor-pointer" oninput="onSimulatorChange()">
           <div class="flex justify-between text-[10px] text-slate-400">
-            <span>500</span>
-            <span>3.5k (対入力0.35%)</span>
             <span>50k</span>
+            <span>350k (対入力0.35%)</span>
+            <span>5M</span>
           </div>
         </div>
       </div>
@@ -179,7 +179,7 @@
               <th class="px-4 py-3.5 cursor-pointer hover:bg-slate-100 transition text-right" data-col="input">1M Input ($) <span class="sort-icon"></span></th>
               <th class="px-4 py-3.5 cursor-pointer hover:bg-slate-100 transition text-right" data-col="output">1M Output ($) <span class="sort-icon"></span></th>
               <th class="px-4 py-3.5 cursor-pointer hover:bg-slate-100 transition text-right bg-blue-50/60 text-blue-900" data-col="agent_cost">
-                Agent Cost ($) <span class="sort-icon sort-asc"></span>
+                Agent Cost (100M) ($) <span class="sort-icon sort-asc"></span>
               </th>
               <th class="px-4 py-3.5 cursor-pointer hover:bg-slate-100 transition text-right" data-col="total">標準合計 ($) <span class="sort-icon"></span></th>
               <th class="px-4 py-3.5 text-center">公式Link</th>
@@ -216,9 +216,9 @@
     let sortAsc = true;
 
     // Simulator State
-    let simInputTokens = 1000000;
+    let simInputTokens = 100000000;
     let simHitRate = 0.99;
-    let simOutputTokens = 3500;
+    let simOutputTokens = 350000;
 
     function calcAgentCost(item, inTokens, hitRate, outTokens) {
       const missTokens = inTokens * (1.0 - hitRate);
@@ -317,9 +317,9 @@
     }
 
     function resetSimulator() {
-      document.getElementById('slider-input-tokens').value = 1000000;
+      document.getElementById('slider-input-tokens').value = 100000000;
       document.getElementById('slider-hit-rate').value = 99.0;
-      document.getElementById('slider-output-tokens').value = 3500;
+      document.getElementById('slider-output-tokens').value = 350000;
       onSimulatorChange();
     }
 
@@ -410,7 +410,7 @@
 
       if (mode === 'agent') {
         img.src = 'llm_cost_agent_by_price.png';
-        subtitle.textContent = 'コーディングエージェント実効コスト順（キャッシュ99%・出力0.35%想定）';
+        subtitle.textContent = 'コーディングエージェント実効コスト順（100M入力・キャッシュ99%・出力350k想定：積極1日分/通常2〜3日分）';
         btnAgent.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
         if (dlLink) dlLink.href = 'llm_cost_agent_by_price.png';
       } else if (mode === 'provider') {

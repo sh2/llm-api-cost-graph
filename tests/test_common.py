@@ -18,10 +18,10 @@ class TestCalcAgentCost:
     """エージェント想定実効コスト計算のテスト."""
 
     def test_standard_case(self):
-        # Cache $0.20, Input $2.00, Output $10.00
-        # 0.99 * 0.20 + 0.01 * 2.00 + 0.0035 * 10.00 = 0.198 + 0.02 + 0.035 = 0.2530
+        # Cache $0.20, Input $2.00, Output $10.00 (100M Input Scale)
+        # 99.0 * 0.20 + 1.0 * 2.00 + 0.35 * 10.00 = 19.80 + 2.00 + 3.50 = 25.30
         cost = calc_agent_cost(cache_cost=0.20, input_cost=2.00, output_cost=10.00)
-        assert cost == 0.2530
+        assert cost == 25.30
 
     def test_zero_cost(self):
         cost = calc_agent_cost(0.0, 0.0, 0.0)
@@ -82,7 +82,7 @@ class TestEnrichSlot:
         assert res["cache"] == 0.2
         assert res["output"] == 10.0
         assert res["total"] == 12.0
-        assert res["agent_cost"] == 0.2530
+        assert res["agent_cost"] == 25.30
         assert res["color"] == "#CC785C"
 
     def test_enrich_fallback_without_cache(self):
@@ -96,7 +96,7 @@ class TestEnrichSlot:
         res = enrich_slot(raw)
         # cache_read がない場合は input と同額になる
         assert res["cache"] == 2.0
-        assert res["agent_cost"] == round(0.99 * 2.0 + 0.01 * 2.0 + 0.0035 * 12.0, 4)
+        assert res["agent_cost"] == round(99.0 * 2.0 + 1.0 * 2.0 + 0.35 * 12.0, 4)
 
 
 class TestValidateSlots:

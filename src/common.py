@@ -42,10 +42,10 @@ PROVIDER_ORDER: list[str] = [
     "Xiaomi",
 ]
 
-# コーディングエージェント標準シナリオパラメータ (案C: Anormaly社実測値準拠)
-AGENT_INPUT_RATIO: float = 0.01  # 新規入力 (ミス 1.0% = 10,000 tokens / 1M)
-AGENT_CACHE_RATIO: float = 0.99  # キャッシュ入力 (ヒット 99.0% = 990,000 tokens / 1M)
-AGENT_OUTPUT_RATIO: float = 0.0035  # 出力 (対入力 0.35% = 3,500 tokens / 1M)
+# コーディングエージェント標準シナリオパラメータ (100M Input 規模: 積極利用1日分 / 通常利用2〜3日分相当)
+AGENT_INPUT_RATIO: float = 1.0  # 新規入力 (ミス 1.0% = 1M tokens / 100M)
+AGENT_CACHE_RATIO: float = 99.0  # キャッシュ入力 (ヒット 99.0% = 99M tokens / 100M)
+AGENT_OUTPUT_RATIO: float = 0.35  # 出力 (対入力 0.35% = 350k tokens / 100M)
 
 EXPECTED_SLOT_COUNT: int = 23
 
@@ -58,7 +58,7 @@ def calc_agent_cost(
     input_ratio: float = AGENT_INPUT_RATIO,
     output_ratio: float = AGENT_OUTPUT_RATIO,
 ) -> float:
-    """コーディングエージェント実効コストを算出."""
+    """コーディングエージェント実効コスト (100M Input 規模) を算出."""
     return round(cache_ratio * cache_cost + input_ratio * input_cost + output_ratio * output_cost, 4)
 
 
