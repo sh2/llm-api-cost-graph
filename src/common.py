@@ -47,7 +47,7 @@ AGENT_INPUT_RATIO: float = 0.01  # 新規入力 (ミス 1.0% = 10,000 tokens / 1
 AGENT_CACHE_RATIO: float = 0.99  # キャッシュ入力 (ヒット 99.0% = 990,000 tokens / 1M)
 AGENT_OUTPUT_RATIO: float = 0.0035  # 出力 (対入力 0.35% = 3,500 tokens / 1M)
 
-EXPECTED_SLOT_COUNT: int = 24
+EXPECTED_SLOT_COUNT: int = 23
 
 
 def calc_agent_cost(

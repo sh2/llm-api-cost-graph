@@ -1,35 +1,25 @@
 {
-  "_comment": "10 Providers, 24 Slots master definition for LLM API cost tracking",
+  "_comment": "10 Providers, 23 Slots master definition for LLM API cost tracking",
   "slots": [
     {
       "provider": "OpenAI",
       "slot": "Luna",
-      "model": "GPT-5.6 Luna",
-      "input_cost_per_1m": 0.2,
-      "cache_read_cost_per_1m": 0.02,
-      "output_cost_per_1m": 1.2,
-      "reference_url": "https://openai.com/api/pricing/",
-      "note": ""
-    },
-    {
-      "provider": "OpenAI",
-      "slot": "Terra",
-      "model": "GPT-5.6 Terra",
-      "input_cost_per_1m": 2.0,
-      "cache_read_cost_per_1m": 0.2,
-      "output_cost_per_1m": 12.0,
+      "model": "GPT-6 Luna",
+      "input_cost_per_1m": 0.1,
+      "cache_read_cost_per_1m": 0.01,
+      "output_cost_per_1m": 0.5,
       "reference_url": "https://openai.com/api/pricing/",
       "note": ""
     },
     {
       "provider": "OpenAI",
       "slot": "Sol",
-      "model": "GPT-5.6 Sol",
-      "input_cost_per_1m": 4.0,
-      "cache_read_cost_per_1m": 0.4,
-      "output_cost_per_1m": 20.0,
+      "model": "GPT-6 Sol",
+      "input_cost_per_1m": 2.0,
+      "cache_read_cost_per_1m": 0.2,
+      "output_cost_per_1m": 10.0,
       "reference_url": "https://openai.com/api/pricing/",
-      "note": "Promo rate through 2026-11"
+      "note": ""
     },
     {
       "provider": "OpenAI",
@@ -64,10 +54,10 @@
     {
       "provider": "Anthropic",
       "slot": "Opus",
-      "model": "Claude Opus 5",
-      "input_cost_per_1m": 5.0,
-      "cache_read_cost_per_1m": 0.5,
-      "output_cost_per_1m": 25.0,
+      "model": "Claude Opus 5.5",
+      "input_cost_per_1m": 4.0,
+      "cache_read_cost_per_1m": 0.2,
+      "output_cost_per_1m": 20.0,
       "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "note": ""
     },
