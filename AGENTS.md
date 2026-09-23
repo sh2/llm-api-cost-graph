@@ -41,7 +41,7 @@ AI エージェントが本プロジェクトで作業を行う際は、以下�
 | 4 | **Anthropic** | `Haiku` | 下位・高速軽量 | Claude Haiku 4.5 | $1.00 | $0.10 | $5.00 |
 | 5 | | `Sonnet` | 主力実用型 | Claude Sonnet 5 | $2.00 | $0.20 | $10.00 |
 | 6 | | `Opus` | 上位推論 | Claude Opus 5.5 | $4.00 | $0.20 | $20.00 |
-| 7 | | `Fable` | 上位・GAフラグシップ | Claude Fable 5.1 | $10.00 | $0.25 | $50.00 |
+| 7 | | `Fable` | 上位・フロンティア | Claude Fable 5.1 | $10.00 | $0.25 | $50.00 |
 | 8 | | `Mythos` | 最上位・研究向け | Claude Mythos 5.1 | $10.00 | $0.25 | $50.00 |
 | 9 | **Google** | `Flash-Lite` | 下位・超軽量 | Gemini 3.5 Flash-Lite | $0.30 | $0.03 | $2.50 |
 | 10 | | `Flash` | 主力バランス型 | Gemini 3.8 Flash | $0.75 | $0.075 | $3.75 |

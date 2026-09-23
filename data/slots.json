@@ -29,7 +29,7 @@
       "cache_read_cost_per_1m": 1.0,
       "output_cost_per_1m": 50.0,
       "reference_url": "https://openai.com/api/pricing/",
-      "note": "2026-09 release"
+      "note": ""
     },
     {
       "provider": "Anthropic",
@@ -69,7 +69,7 @@
       "cache_read_cost_per_1m": 0.25,
       "output_cost_per_1m": 50.0,
       "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "note": "GA Flagship"
+      "note": ""
     },
     {
       "provider": "Anthropic",
@@ -79,7 +79,7 @@
       "cache_read_cost_per_1m": 0.25,
       "output_cost_per_1m": 50.0,
       "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "note": "Project Glasswing / Trusted access"
+      "note": "Limited availability (Trusted access)"
     },
     {
       "provider": "Google",
@@ -159,7 +159,7 @@
       "cache_read_cost_per_1m": 0.03,
       "output_cost_per_1m": 0.5,
       "reference_url": "https://docs.z.ai/guides/overview/pricing",
-      "note": "List price"
+      "note": ""
     },
     {
       "provider": "Z.ai",
