@@ -44,7 +44,7 @@
     {
       "provider": "Anthropic",
       "slot": "Sonnet",
-      "model": "Claude Sonnet 5",
+      "model": "Claude Sonnet 5.5",
       "input_cost_per_1m": 2.0,
       "cache_read_cost_per_1m": 0.2,
       "output_cost_per_1m": 10.0,
