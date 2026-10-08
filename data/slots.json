@@ -46,7 +46,7 @@
       "slot": "Sonnet",
       "model": "Claude Sonnet 5.5",
       "input_cost_per_1m": 2.0,
-      "cache_read_cost_per_1m": 0.2,
+      "cache_read_cost_per_1m": 0.1,
       "output_cost_per_1m": 10.0,
       "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "note": ""

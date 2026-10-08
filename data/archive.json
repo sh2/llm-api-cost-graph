@@ -1,6 +1,17 @@
 [
   {
     "provider": "Anthropic",
+    "slot": "Sonnet",
+    "model": "Claude Sonnet 5.5",
+    "input_cost_per_1m": 2.0,
+    "cache_read_cost_per_1m": 0.2,
+    "output_cost_per_1m": 10.0,
+    "reference_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "note": "",
+    "archived_date": "2026-10-08"
+  },
+  {
+    "provider": "Anthropic",
     "slot": "Haiku",
     "model": "Claude Haiku 4.5",
     "input_cost_per_1m": 1.0,
