@@ -1,5 +1,5 @@
 {
-  "_comment": "10 Providers, 23 Slots master definition for LLM API cost tracking",
+  "_comment": "10 Providers, 24 Slots master definition for LLM API cost tracking",
   "slots": [
     {
       "provider": "OpenAI",
@@ -138,6 +138,16 @@
       "input_cost_per_1m": 1.25,
       "cache_read_cost_per_1m": 0.15,
       "output_cost_per_1m": 4.25,
+      "reference_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "note": ""
+    },
+    {
+      "provider": "Meta",
+      "slot": "Muse Wonder",
+      "model": "Muse Wonder 1.0",
+      "input_cost_per_1m": 4.0,
+      "cache_read_cost_per_1m": 0.2,
+      "output_cost_per_1m": 20.0,
       "reference_url": "https://dev.meta.ai/docs/pricing-rate-limits",
       "note": ""
     },
