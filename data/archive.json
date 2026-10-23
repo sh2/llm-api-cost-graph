@@ -1,5 +1,16 @@
 [
   {
+    "provider": "Moonshot AI",
+    "slot": "Kimi",
+    "model": "Kimi K3",
+    "input_cost_per_1m": 3.0,
+    "cache_read_cost_per_1m": 0.3,
+    "output_cost_per_1m": 15.0,
+    "reference_url": "https://platform.kimi.ai/docs/pricing/chat",
+    "note": "",
+    "archived_date": "2026-10-24"
+  },
+  {
     "provider": "Anthropic",
     "slot": "Sonnet",
     "model": "Claude Sonnet 5.5",

@@ -50,7 +50,7 @@ AI エージェントが本プロジェクトで作業を行う際は、以下�
 | 13 | **Meta** | `Contributor` | Contributor版 (安価) | Muse Spark 1.3 Contributor | $0.10 | $0.002 | $0.20 |
 | 14 | | `Muse Spark` | 標準モデル | Muse Spark 1.3 | $1.25 | $0.15 | $4.25 |
 | 15 | | `Muse Wonder` | 上位・フロンティア | Muse Wonder 1.0 | $4.00 | $0.20 | $20.00 |
-| 16 | **Moonshot AI** | `Kimi` | 主力モデル (1スロット) | Kimi K3 | $3.00 | $0.30 | $15.00 |
+| 16 | **Moonshot AI** | `Kimi` | 主力モデル (1スロット) | Kimi K3.1 Pro | $2.00 | $0.20 | $10.00 |
 | 17 | **Z.ai** | `GLM-Flash` | 下位・軽量 | GLM-5.3-Flash | $0.15 | $0.03 | $0.50 |
 | 18 | | `GLM` | 主力無印 | GLM-5.3 | $1.40 | $0.26 | $4.40 |
 | 19 | **Alibaba** | `Flash` | 下位・軽量 | Qwen3.8-Flash | $0.15 | $0.016 | $0.47 |
