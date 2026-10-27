@@ -1,5 +1,5 @@
 {
-  "_comment": "10 Providers, 24 Slots master definition for LLM API cost tracking",
+  "_comment": "10 Providers, 25 Slots master definition for LLM API cost tracking",
   "slots": [
     {
       "provider": "OpenAI",
@@ -8,6 +8,16 @@
       "input_cost_per_1m": 0.1,
       "cache_read_cost_per_1m": 0.01,
       "output_cost_per_1m": 0.5,
+      "reference_url": "https://openai.com/api/pricing/",
+      "note": ""
+    },
+    {
+      "provider": "OpenAI",
+      "slot": "Terra",
+      "model": "GPT-6.1 Terra",
+      "input_cost_per_1m": 1.0,
+      "cache_read_cost_per_1m": 0.05,
+      "output_cost_per_1m": 5.0,
       "reference_url": "https://openai.com/api/pricing/",
       "note": ""
     },
