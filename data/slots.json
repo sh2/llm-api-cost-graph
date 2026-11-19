@@ -24,7 +24,7 @@
     {
       "provider": "OpenAI",
       "slot": "Sol",
-      "model": "GPT-6.1 Sol",
+      "model": "GPT-6.2 Sol",
       "input_cost_per_1m": 2.0,
       "cache_read_cost_per_1m": 0.1,
       "output_cost_per_1m": 10.0,
@@ -34,10 +34,10 @@
     {
       "provider": "OpenAI",
       "slot": "Astra",
-      "model": "GPT-6 Astra",
-      "input_cost_per_1m": 10.0,
-      "cache_read_cost_per_1m": 1.0,
-      "output_cost_per_1m": 50.0,
+      "model": "GPT-6.2 Astra",
+      "input_cost_per_1m": 8.0,
+      "cache_read_cost_per_1m": 0.4,
+      "output_cost_per_1m": 40.0,
       "reference_url": "https://openai.com/api/pricing/",
       "note": ""
     },
@@ -214,10 +214,10 @@
     {
       "provider": "Alibaba",
       "slot": "Max",
-      "model": "Qwen3.8-Max",
-      "input_cost_per_1m": 2.0,
-      "cache_read_cost_per_1m": 0.25,
-      "output_cost_per_1m": 6.0,
+      "model": "Qwen4-Max",
+      "input_cost_per_1m": 1.5,
+      "cache_read_cost_per_1m": 0.075,
+      "output_cost_per_1m": 4.5,
       "reference_url": "https://www.qwencloud.com/models",
       "note": ""
     },
