@@ -125,11 +125,11 @@
       "provider": "Google",
       "slot": "Pro",
       "model": "Gemini 4 Carbon",
-      "input_cost_per_1m": 2.0,
-      "cache_read_cost_per_1m": 0.1,
-      "output_cost_per_1m": 10.0,
+      "input_cost_per_1m": 4.0,
+      "cache_read_cost_per_1m": 0.2,
+      "output_cost_per_1m": 20.0,
       "reference_url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "note": "Introductory rate (~2026-11-30)"
+      "note": ""
     },
     {
       "provider": "xAI",
@@ -204,7 +204,7 @@
     {
       "provider": "Z.ai",
       "slot": "GLM",
-      "model": "GLM-5.3",
+      "model": "GLM-5.4",
       "input_cost_per_1m": 1.4,
       "cache_read_cost_per_1m": 0.26,
       "output_cost_per_1m": 4.4,
