@@ -132,6 +132,22 @@ def lighten_color(color, amount=0.45):
     return tuple((1 - amount) * x + amount * 1.0 for x in c)
 
 
+def _add_bar_value_labels(ax, y_pos, totals, max_val: float):
+    """各棒グラフの右側に合計金額ラベルを描画する."""
+    offset = max_val * 0.012
+    for y, tot in zip(y_pos, totals):
+        ax.text(
+            tot + offset,
+            y,
+            f"${tot:.2f}",
+            va="center",
+            ha="left",
+            fontsize=8.5,
+            color="#334155",
+            fontweight="semibold",
+        )
+
+
 def build_figure(df, date_str, xlim=None, title_suffix="", legend_loc="upper right"):
     if xlim is not None:
         plot_df = df[df["Sum"] <= xlim].copy()
@@ -164,6 +180,9 @@ def build_figure(df, date_str, xlim=None, title_suffix="", legend_loc="upper rig
     # 行数に応じて高さを自動調整 (行あたり0.38インチ + 余白)
     height = max(6.5, 0.38 * len(labels) + 2.0)
     fig, ax = plt.subplots(figsize=(13, height), dpi=300)
+    totals = input_cost + output_cost
+    max_val = float(np.max(totals)) if len(totals) > 0 else 1.0
+
     for i, (inp, out, prov) in enumerate(zip(input_cost, output_cost, providers)):
         base = provider_colors_aa.get(str(prov), "#64748B")
         light = lighten_color(base, amount=0.45)
@@ -176,11 +195,14 @@ def build_figure(df, date_str, xlim=None, title_suffix="", legend_loc="upper rig
             color=base,
             edgecolor="none",
         )
+    _add_bar_value_labels(ax, y_pos, totals, max_val)
     ax.set_yticks(y_pos)
     ax.set_yticklabels(labels, fontsize=10)
     ax.invert_yaxis()
     if xlim:
         ax.set_xlim(0, xlim)
+    else:
+        ax.set_xlim(0, max_val * 1.15)
     title_text = f"LLM API Cost Comparison {title_suffix} ({date_str})".replace("  ", " ").strip()
     ax.set_title(
         title_text,
@@ -285,7 +307,6 @@ def build_agent_figure(df, date_str, xlim=None, legend_loc="upper right"):
         c_cache = cost_cache[i]
         c_miss = cost_miss[i]
         c_out = cost_out[i]
-        tot = total_costs[i]
         prov = providers[i]
 
         base = provider_colors_aa.get(str(prov), "#64748B")
@@ -306,17 +327,7 @@ def build_agent_figure(df, date_str, xlim=None, legend_loc="upper right"):
             edgecolor="none",
         )
 
-        # バー右側の金額ラベル
-        ax.text(
-            tot + (max_val * 0.012),
-            y_pos[i],
-            f"${tot:.2f}",
-            va="center",
-            ha="left",
-            fontsize=8.5,
-            color="#334155",
-            fontweight="semibold",
-        )
+    _add_bar_value_labels(ax, y_pos, total_costs, max_val)
 
     ax.set_yticks(y_pos)
     ax.set_yticklabels(labels, fontsize=10)
