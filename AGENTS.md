@@ -50,7 +50,7 @@ AI エージェントが本プロジェクトで作業を行う際は、以下�
 | 13 | | `Pro` | 上位推論・長文 | Gemini 4 Carbon | $4.00 | $0.20 | $20.00 |
 | 14 | **xAI** | `Grok` | 主力モデル (1スロット) | Grok 4.7 | $2.00 | $0.50 | $6.00 |
 | 15 | **Meta** | `Contributor` | Contributor版 (安価) | Muse Spark 1.3 Contributor | $0.10 | $0.002 | $0.20 |
-| 16 | | `Muse Ember` | 下位・超軽量 | Muse Ember 1.0 | $0.10 | $0.004 | $0.50 |
+| 16 | | `Muse Ember` | 下位・超軽量 | Muse Ember 1.1 | $0.07 | $0.002 | $0.35 |
 | 17 | | `Muse Spark` | 標準モデル | Muse Spark 1.3 | $1.25 | $0.15 | $4.25 |
 | 18 | | `Muse Wonder` | 上位・フロンティア | Muse Wonder 1.0 | $4.00 | $0.20 | $20.00 |
 | 19 | **Moonshot AI** | `Kimi` | 主力モデル (1スロット) | Kimi K3.1 Pro | $2.00 | $0.20 | $10.00 |

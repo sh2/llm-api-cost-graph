@@ -1,5 +1,16 @@
 [
   {
+    "provider": "Meta",
+    "slot": "Muse Ember",
+    "model": "Muse Ember 1.0",
+    "input_cost_per_1m": 0.1,
+    "cache_read_cost_per_1m": 0.004,
+    "output_cost_per_1m": 0.5,
+    "reference_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "note": "",
+    "archived_date": "2026-12-11"
+  },
+  {
     "provider": "Z.ai",
     "slot": "GLM",
     "model": "GLM-5.3",
