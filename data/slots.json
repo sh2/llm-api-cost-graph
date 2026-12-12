@@ -34,7 +34,7 @@
     {
       "provider": "OpenAI",
       "slot": "Astra",
-      "model": "GPT-6.2 Astra",
+      "model": "GPT-6.3 Astra",
       "input_cost_per_1m": 8.0,
       "cache_read_cost_per_1m": 0.4,
       "output_cost_per_1m": 40.0,
