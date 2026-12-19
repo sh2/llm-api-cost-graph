@@ -104,7 +104,7 @@
     {
       "provider": "Google",
       "slot": "Flash",
-      "model": "Gemini 4 Hydrogen",
+      "model": "Gemini Helium",
       "input_cost_per_1m": 1.5,
       "cache_read_cost_per_1m": 0.075,
       "output_cost_per_1m": 7.5,
@@ -159,7 +159,7 @@
       "cache_read_cost_per_1m": 0.002,
       "output_cost_per_1m": 0.35,
       "reference_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "note": "Free promo until 2026-12-15"
+      "note": ""
     },
     {
       "provider": "Meta",

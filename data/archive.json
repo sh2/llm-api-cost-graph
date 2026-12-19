@@ -1,5 +1,27 @@
 [
   {
+    "provider": "Meta",
+    "slot": "Muse Ember",
+    "model": "Muse Ember 1.1",
+    "input_cost_per_1m": 0.07,
+    "cache_read_cost_per_1m": 0.002,
+    "output_cost_per_1m": 0.35,
+    "reference_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "note": "Free promo until 2026-12-15",
+    "archived_date": "2026-12-19"
+  },
+  {
+    "provider": "Google",
+    "slot": "Flash",
+    "model": "Gemini 4 Hydrogen",
+    "input_cost_per_1m": 1.5,
+    "cache_read_cost_per_1m": 0.075,
+    "output_cost_per_1m": 7.5,
+    "reference_url": "https://ai.google.dev/gemini-api/docs/pricing",
+    "note": "",
+    "archived_date": "2026-12-19"
+  },
+  {
     "provider": "OpenAI",
     "slot": "Astra",
     "model": "GPT-6.2 Astra",
