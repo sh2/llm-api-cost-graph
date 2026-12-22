@@ -54,7 +54,7 @@
     {
       "provider": "Anthropic",
       "slot": "Sonnet",
-      "model": "Claude Sonnet 5.5",
+      "model": "Claude Sonnet 5.6",
       "input_cost_per_1m": 2.0,
       "cache_read_cost_per_1m": 0.1,
       "output_cost_per_1m": 10.0,
@@ -64,7 +64,7 @@
     {
       "provider": "Anthropic",
       "slot": "Opus",
-      "model": "Claude Opus 5.5",
+      "model": "Claude Opus 5.6",
       "input_cost_per_1m": 4.0,
       "cache_read_cost_per_1m": 0.2,
       "output_cost_per_1m": 20.0,
@@ -143,17 +143,7 @@
     },
     {
       "provider": "Meta",
-      "slot": "Contributor",
-      "model": "Muse Spark 1.3 Contributor",
-      "input_cost_per_1m": 0.1,
-      "cache_read_cost_per_1m": 0.002,
-      "output_cost_per_1m": 0.2,
-      "reference_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "note": "Contributor pool rate"
-    },
-    {
-      "provider": "Meta",
-      "slot": "Muse Ember",
+      "slot": "Ember",
       "model": "Muse Ember 1.1",
       "input_cost_per_1m": 0.07,
       "cache_read_cost_per_1m": 0.002,
@@ -163,7 +153,7 @@
     },
     {
       "provider": "Meta",
-      "slot": "Muse Spark",
+      "slot": "Spark",
       "model": "Muse Spark 1.3",
       "input_cost_per_1m": 1.25,
       "cache_read_cost_per_1m": 0.15,
@@ -173,7 +163,7 @@
     },
     {
       "provider": "Meta",
-      "slot": "Muse Wonder",
+      "slot": "Wonder",
       "model": "Muse Wonder 1.0",
       "input_cost_per_1m": 4.0,
       "cache_read_cost_per_1m": 0.2,
@@ -183,7 +173,17 @@
     },
     {
       "provider": "Moonshot AI",
-      "slot": "Kimi",
+      "slot": "Flash",
+      "model": "Kimi K3.2 Flash",
+      "input_cost_per_1m": 0.3,
+      "cache_read_cost_per_1m": 0.006,
+      "output_cost_per_1m": 1.2,
+      "reference_url": "https://platform.kimi.ai/docs/pricing/chat",
+      "note": "API coming soon (announced 2026-12-22)"
+    },
+    {
+      "provider": "Moonshot AI",
+      "slot": "Pro",
       "model": "Kimi K3.1 Pro",
       "input_cost_per_1m": 2.0,
       "cache_read_cost_per_1m": 0.2,
@@ -193,7 +193,7 @@
     },
     {
       "provider": "Z.ai",
-      "slot": "GLM-Flash",
+      "slot": "Flash",
       "model": "GLM-5.3-Flash",
       "input_cost_per_1m": 0.15,
       "cache_read_cost_per_1m": 0.03,
@@ -203,7 +203,7 @@
     },
     {
       "provider": "Z.ai",
-      "slot": "GLM",
+      "slot": "Pro",
       "model": "GLM-5.4",
       "input_cost_per_1m": 1.4,
       "cache_read_cost_per_1m": 0.26,
