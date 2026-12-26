@@ -21,21 +21,24 @@
 │   ├── generate_tables.py     # Qiita用Markdownテーブル生成 (dist/table.md)
 │   ├── check_prices.py        # 各社公式PricingページURL＆スロット確認ツール
 │   ├── update_slot.py         # スロット更新＆旧モデル自動アーカイブツール
+│   ├── update_qiita.py        # Qiita 記事更新ツール (API v2・既定 dry-run)
 │   └── templates/             # HTMLダッシュボードテンプレート
 │       └── index.html         # インタラクティブUIテンプレート
 ├── tests/                     # 【ユニットテスト】計算・バリデーション・更新動作検証
 │   ├── test_common.py         # コスト計算精度・フォーマット・データ検証テスト
+│   ├── test_update_qiita.py   # Qiita 記事更新・履歴ローテーションテスト
 │   └── test_update_slot.py    # スロット更新・アーカイブ自動退避テスト
-├── dist/                      # 【ビルド生成物 (git除外)】
+├── dist/                      # 【ビルド生成物 (PNG 3枚のみ Git 追跡)】
 │   ├── llm_cost_by_price.png  # コスト比較グラフ（標準価格順）
 │   ├── llm_cost_by_provider.png # コスト比較グラフ（プロバイダー順）
 │   ├── llm_cost_agent_by_price.png # コスト比較グラフ（コーディングエージェント実効コスト順）
-│   ├── index.html             # インタラクティブHTMLダッシュボード（シミュレーター付き）
-│   └── table.md               # Qiita貼り付け用Markdownテーブル（3枚）
+│   ├── index.html             # インタラクティブHTMLダッシュボード（シミュレーター付き / git除外）
+│   └── table.md               # Qiita貼り付け用Markdownテーブル（3枚 / git除外）
 ├── build.py                   # 全成果物の一括ビルドスクリプト
 ├── lint.py                    # Python & Markdown の Lint/Format/Type 一括チェック
 ├── pyproject.toml             # Ruff & Pylance (Pyright) 設定
 ├── .markdownlint.json         # markdownlint 設定
+├── .env                       # Qiita API トークン用 (QIITA_TOKEN / 任意 / git除外)
 ├── .gitignore                 # Git 除外設定
 ├── AGENTS.md                  # 調査プロトコル & エージェント指示書
 └── README.md                  # 本ドキュメント
@@ -110,13 +113,14 @@ sequenceDiagram
     Note over User,AI: 【3. 完了報告 & 確認】
     AI->>User: 変更前後の差分・順位変動・最新グラフのサマリを報告
 
-    Note over User,Git: 【4. コミット指示（必須）】
-    User->>AI: 内容を確認し「コミットしてください」と指示
+    Note over User,Git: 【4. コミット & Qiita 反映指示（必須）】
+    User->>AI: 内容を確認し「コミットしてください」「Qiita を更新してください」と指示
     AI->>Git: git commit を実行 (明確な指示があるまでコミット禁止)
+    AI->>Tool: 差分プレビュー (dry-run) → 許可後に update_qiita.py --apply
 
     Note over User,Artifacts: 【5. 成果物の活用】
     User->>Artifacts: dist/index.html をブラウザで開いて確認・分析
-    User->>Artifacts: dist/table.md を Qiita 記事へコピペ
+    User->>Artifacts: 必要に応じて dist/table.md を手動利用
 ```
 
 ---
@@ -144,14 +148,15 @@ sequenceDiagram
 
 AI は AGENTS.md のプロトコルに従い、**旧モデルのアーカイブ退避・マスター更新・カラー設定・ドキュメント同期・一括ビルド・品質検証 (Lint) までを自律的に全自動で完遂**し、結果を報告します。
 
-#### 2. 内容を確認し、コミットを指示する
+#### 2. 内容を確認し、コミットや Qiita 更新を指示する
 
-AI は安全のため**指示なしに勝手に Git コミットを行わないポリシー**（自律コミット禁止）となっています。
-AI からの完了報告と変更差分を確認し、問題がなければチャットで以下のように指示してください：
+AI は安全のため**指示なしに勝手に Git コミットや Qiita 記事の本番反映を行わないポリシー**（自律コミット・自律公開の禁止）となっています。
+AI からの完了報告と変更差分（および Qiita 記事更新の dry-run 差分）を確認し、問題がなければチャットで以下のように指示してください：
 
-> 「コミットしてください」
+> 「コミットしてください」  
+> 「Qiita を更新してください」
 
-指示を受けた AI が `git commit` を実行し、作業ツリーをクリーンな状態に整えます。
+指示を受けた AI が `git commit` や `src/update_qiita.py --apply` を実行します。
 
 #### 3. 生成された成果物を活用する
 
@@ -160,9 +165,9 @@ AI からの完了報告と変更差分を確認し、問題がなければチ�
 * **ブラウザで確認・分析する**:
   * `dist/index.html` をブラウザで直接開きます。
   * 最新グラフ画像のプレビュー、全カラムでの昇順・降順ソート、プロバイダ絞り込み、インクリメンタル検索が利用できます。
-* **Qiita 記事へ貼り付ける**:
-  * `dist/table.md` を開きます。
-  * 用途に合わせて、生成済みの 3 枚の表（**表 1: プロバイダー＆モデル順**、**表 2: 標準価格が安い順ランキング**、**表 3: コーディングエージェント実効コスト順ランキング**）をそのまま Qiita 記事へコピー＆ペーストできます。
+* **Qiita 記事へ反映する**:
+  * `src/update_qiita.py` による API v2 更新（既定 dry-run、許可後に `--apply`）を利用できます。
+  * 手動で貼り付ける場合は、`dist/table.md` の 3 枚の表（**表 1: プロバイダー＆モデル順**、**表 2: 標準価格が安い順ランキング**、**表 3: コーディングエージェント実効コスト順ランキング**）をそのままコピー＆ペーストできます。
 
 ---
 
@@ -208,14 +213,28 @@ Python（Ruff 構文/フォーマット、Pylance 静的型チェック）、Mar
 .venv/bin/python src/check_prices.py
 ```
 
+### 5. Qiita 記事の更新 (`src/update_qiita.py`)
+
+Qiita API v2 を用いて、ビルド済みの `dist/table.md` を Qiita 記事に反映します。**既定は dry-run（差分プレビューのみ）** で、`--apply` を付けた場合のみ記事を更新します（`QIITA_TOKEN` が環境変数または `.env` に必要）。
+
+```bash
+# 差分プレビュー（デフォルト: dry-run・安全）
+.venv/bin/python src/update_qiita.py --summary "<変更内容>"
+
+# 本番反映（ユーザー許可後）
+.venv/bin/python src/update_qiita.py --summary "<変更内容>" --apply
+```
+
+※ 既定では既存記事の画像 URL を維持します。外部ホスティング URL に差し替える場合は `--image-base-url` を指定します。
+
 ---
 
 ## 📘 調査プロトコルと詳細仕様（AGENTS.md）
 
 AI エージェントが遵守する厳格な行動規範や詳細プロトコルは、AGENTS.md に定義されています：
 
-* **除外ポリシー**: OpenAI Pro モデル等の \$100 超え外れ値、キャッシュ割引、バッチ割引、長文ティア割増の除外基準
+* **除外ポリシー**: OpenAI Pro モデル等の \$100 超え外れ値、キャッシュ書き込み・ストレージ料金、バッチ割引、長文ティア割増の除外基準（Cache Read 単価は採用）
 * **調査プロトコル**: 一次情報源（公式 Pricing ページ）の優先順位、調査クエリ、1M tokens USD への正規化ルール
 * **ブランドカラー基準**: Artificial Analysis（`https://artificialanalysis.ai/`）準拠の配色ルール
 * **新規プロバイダー追加フロー**: スロット設計からスタイル・ドキュメント同期までの完全手順
-* **品質管理 & Git ポリシー**: Lint 必須要件、およびユーザー指示必須のコミット規約
+* **品質管理 & Git / Qiita ポリシー**: Lint 必須要件、およびユーザー指示必須のコミット・Qiita 本番反映規約

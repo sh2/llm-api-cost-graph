@@ -1,4 +1,4 @@
-"""LLM API コスト比較グラフ生成スクリプト (data/slots.json -> dist/llm_cost_by_price.png & dist/llm_cost_by_provider.png)."""
+"""LLM API コスト比較グラフ生成スクリプト (data/slots.json -> dist/llm_cost_by_price.png, llm_cost_by_provider.png, llm_cost_agent_by_price.png)."""
 
 import argparse
 import json

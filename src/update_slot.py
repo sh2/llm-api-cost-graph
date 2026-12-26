@@ -150,9 +150,10 @@ def main():
         print(f"    Note: {new_slot['note']}")
 
     print("\nNext steps to finalize:")
-    print("1. Update README.md slot table if needed.")
+    print("1. Update README.md and AGENTS.md slot tables if needed.")
     print("2. Run `.venv/bin/python build.py` to regenerate dist/ artifacts.")
     print("3. Run `.venv/bin/python lint.py` to ensure code and docs quality.")
+    print('4. Optionally preview Qiita diff with `.venv/bin/python src/update_qiita.py --summary "<summary>"`.')
 
 
 if __name__ == "__main__":
