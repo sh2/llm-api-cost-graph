@@ -134,12 +134,12 @@
     {
       "provider": "xAI",
       "slot": "Grok",
-      "model": "Grok 4.7",
-      "input_cost_per_1m": 2.0,
-      "cache_read_cost_per_1m": 0.5,
-      "output_cost_per_1m": 6.0,
+      "model": "Grok 5 Beta",
+      "input_cost_per_1m": 1.0,
+      "cache_read_cost_per_1m": 0.1,
+      "output_cost_per_1m": 3.0,
       "reference_url": "https://docs.x.ai/developers/models",
-      "note": ""
+      "note": "Closed beta (50% off; list $2.00/$0.20/$6.00)"
     },
     {
       "provider": "Meta",

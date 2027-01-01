@@ -1,5 +1,16 @@
 [
   {
+    "provider": "xAI",
+    "slot": "Grok",
+    "model": "Grok 4.7",
+    "input_cost_per_1m": 2.0,
+    "cache_read_cost_per_1m": 0.5,
+    "output_cost_per_1m": 6.0,
+    "reference_url": "https://docs.x.ai/developers/models",
+    "note": "",
+    "archived_date": "2027-01-01"
+  },
+  {
     "provider": "Meta",
     "slot": "Contributor",
     "model": "Muse Spark 1.3 Contributor",
