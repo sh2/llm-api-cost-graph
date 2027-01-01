@@ -139,7 +139,7 @@
       "cache_read_cost_per_1m": 0.1,
       "output_cost_per_1m": 3.0,
       "reference_url": "https://docs.x.ai/developers/models",
-      "note": "Closed beta (50% off; list $2.00/$0.20/$6.00)"
+      "note": "Closed beta (50% off; list 2.00/0.20/6.00 USD)"
     },
     {
       "provider": "Meta",
